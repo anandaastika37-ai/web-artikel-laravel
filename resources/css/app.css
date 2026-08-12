@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    --font-Montserrat : "Montserrat", sans-serif;
+    --font-Roboto : "Roboto", sans-serif;
+    --font-Open-Sans : "Open Sans", sans-serif;
+}
