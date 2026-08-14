@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
      @vite(['resources/css/app.css' , 'resources/js/app.js'])
 </head>
-<body>
+<body class="bg-gray-100">
     <x-Navbar></x-Navbar>
     <main>{{$slot}}</main>
     <x-Footer></x-Footer>

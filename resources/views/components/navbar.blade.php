@@ -34,21 +34,16 @@
         <template x-if="width >= 765">
             <div class="navigasi-btn w-[25%]">
                 <ul class="flex items-center justify-between w-full font-Montserrat font-medium">
-                    <li class="py-2 px-3 hover:bg-blue-900 rounded-md">
-                        <a href="">Home</a>
-                    </li>
-                    <li class="py-2 px-3 hover:bg-blue-900 rounded-md">
-                        <a href="">For You</a>
-                    </li>
-                    <li class="py-2 px-3 hover:bg-blue-900 rounded-md">
-                        <a href="">Category</a>
-                    </li>
-                    <li class="py-2 px-3 hover:bg-blue-900 rounded-md">
-                        <a href="">Dashboard</a>
-                    </li>
+                    <x-NavbarLink href="/" :active="request()->is('/')">Home</x-NavbarLink>
+                    <x-NavbarLink href="/foryou" :active="request()->is('foryou')">For You</x-NavbarLink>
+                    <x-NavbarLink href="/category" :active="request()->is('category')">Category</x-NavbarLink>
+                    <x-NavbarLink href="/dashboard" :active="request()->is('dashboard')">Dashboard</x-NavbarLink>
                 </ul>
             </div>
         </template>
+        <div class="">
+            <a href="/write" class="flex items-center gap-1 bg-white text-blue-800 py-1.5 px-3.5 text-sm border border-blue-600 cursor-pointer hover:bg-gray-300 rounded-md font-Roboto font-extrabold"><i class="fa-solid fa-marker"></i> Add</a>
+        </div>
         <div class="flex items-center gap-4">
             <div class="profile cursor-pointer">
                 <img src="{{ asset('img/User free icons designed by Uniconlabs.jpg') }}" alt="" class="w-7 rounded-full border-2 md:w-9 hover:border-sky-300">
