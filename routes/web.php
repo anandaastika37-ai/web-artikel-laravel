@@ -1,16 +1,15 @@
 <?php
 
+use App\Http\Controllers\ShowArticle;
 use Illuminate\Support\Facades\Route;
 use App\Models\Article;
 
 Route::get('/', function () {
     return view('home');
 });
-Route::get('/foryou', function () {
-    return view('foryou' , ['articles' => Article::all()]);
-});
+Route::get('/foryou', [ShowArticle::class , 'index']);
 Route::get('/category', function () {
-    return view('category');
+    return view('category' ,['articles' => Article::all()]);
 });
 Route::get('/detail', function () {
     return view('detail');

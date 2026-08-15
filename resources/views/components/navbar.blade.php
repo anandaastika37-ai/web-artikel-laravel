@@ -1,5 +1,5 @@
 <nav>
-    <div x-data="{open : false , width : window.innerWidth }"  @resize.window="width = window.innerWidth" class="w-full h-17 md:h-18 text-white bg-linear-to-l from-blue-700 to-blue-800 flex items-center justify-between md:justify-around px-4 ">
+    <div x-data="{open : false , width : window.innerWidth }"  @resize.window="width = window.innerWidth" class="w-full fixed top-0 z-10 h-17 md:h-18 text-white bg-linear-to-l from-blue-700 to-blue-800 flex items-center justify-between md:justify-around px-4 ">
         <a href="">
         <div class="logo flex items-center gap-1 cursor-pointer">
                 <img src="{{ asset('img/draftly-logo-white.png') }}" alt="LogoDraftly" width="35px">
@@ -16,18 +16,10 @@
         <template x-if="width <= 765">
             <div class="navigasi-btn absolute top-20 right-2">
                 <ul x-show="open" x-transition class="flex flex-col items-end bg-linear-to-l from-blue-700 to-blue-800 text-white p-3 gap-15 rounded-l-xl">
-                    <li>
-                        <a href=""><i class="fa-solid fa-house"></i></a>
-                    </li>
-                    <li>
-                        <a href=""><i class="fa-solid fa-newspaper"></i></a>
-                    </li>
-                    <li>
-                        <a href=""><i class="fa-solid fa-table-list"></i></a>
-                    </li>
-                    <li>
-                        <a href=""><i class="fa-solid fa-suitcase"></i></a>
-                    </li>
+                    <x-NavbarLink href="/" :active="request()->is('/')"><i class="fa-solid fa-house"></i></x-NavbarLink>
+                    <x-NavbarLink href="/foryou" :active="request()->is('foryou')"><i class="fa-solid fa-newspaper"></i></x-NavbarLink>
+                    <x-NavbarLink href="/category" :active="request()->is('category')"><i class="fa-solid fa-table-list"></i></x-NavbarLink>
+                    <x-NavbarLink href="/dashboard" :active="request()->is('dashboard')"><i class="fa-solid fa-suitcase"></i></x-NavbarLink>
                 </ul>
             </div>
         </template>
