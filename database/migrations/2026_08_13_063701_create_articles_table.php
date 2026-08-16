@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('category')->nullable();
             $table->text('body')->nullable();
             $table->string('autor')->nullable();
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }

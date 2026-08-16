@@ -1,4 +1,9 @@
 @props(['active' => false])
-<li class="py-2 px-3 {{ $active ? 'bg-blue-900' : 'hover:bg-blue-900 ' }} transition-all duration-200 rounded-md">
-    <a {{ $attributes }}>{{$slot}}</a>
+<li>
+    <a {{ $attributes->merge([
+            'class' => 'flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm transition-colors duration-200 '
+                . ($active ? 'bg-white/15 text-white' : 'text-blue-50 hover:bg-white/10 hover:text-white'),
+        ]) }}>
+        {{ $slot }}
+    </a>
 </li>
