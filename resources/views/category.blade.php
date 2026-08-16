@@ -9,7 +9,7 @@
         <a href="/detail">
             <div class="card-artikel w-[30%] h-auto bg-white border cursor-pointer border-gray-200 rounded-md hover:border-gray-300 hover:shadow ease-in-out transition-all duration-500 hover:-translate-y-0.5">
                 <div class="img-artikel relative">
-                    <img src="{{ asset('img/download (2).jpg') }}" alt="thumnail artikel" class="w-full h-80 object-cover rounded-t-md">
+                    <img src="{{ $article->img }}" alt="thumnail artikel" class="w-full h-80 object-cover rounded-t-md">
                     <span class="absolute top-0 bg-blue-700 rounded-md font-Roboto font-bold text-sm text-white py-1 px-3 m-1">{{ $article['category'] }}</span>
                 </div>
                 <div class="info-artikel p-4">

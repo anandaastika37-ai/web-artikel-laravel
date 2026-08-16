@@ -97,27 +97,4 @@
             @endforeach
         </div>
     </section>
-
-    {{-- ================= NEWSLETTER ================= --}}
-    <section class="px-4 mt-16 md:mt-24 mb-20">
-        <div x-data="{ email : '', sent : false }" class="max-w-2xl mx-auto text-center bg-gray-50 border border-gray-200 rounded-md py-10 px-6">
-            <i class="fa-solid fa-envelope-open-text text-blue-700 text-3xl mb-3"></i>
-            <h3 class="font-Open-Sans font-bold text-xl text-gray-800 mb-2">Jangan Lewatkan Artikel Terbaru</h3>
-            <p class="font-Open-Sans text-gray-500 text-sm mb-6">Daftarkan email kamu, kami kirimkan artikel pilihan setiap minggu.</p>
-
-            <template x-if="!sent">
-                <form @submit.prevent="sent = true" class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto">
-                    <input x-model="email" type="email" required placeholder="Alamat email kamu"
-                        class="w-full font-Open-Sans text-sm text-gray-700 border border-gray-200 rounded-md outline-none py-2.5 px-4">
-                    <button type="submit" class="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 transition-colors duration-300 text-white font-Roboto font-semibold text-sm rounded-md py-2.5 px-6 whitespace-nowrap">
-                        Berlangganan
-                    </button>
-                </form>
-            </template>
-            <template x-if="sent">
-                <p class="font-Roboto font-semibold text-sm text-blue-700"><i class="fa-solid fa-circle-check"></i> Terima kasih! Email kamu sudah terdaftar.</p>
-            </template>
-        </div>
-    </section>
-
 </x-Layout>

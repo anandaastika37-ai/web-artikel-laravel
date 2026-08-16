@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DataArticleController;
 use App\Http\Controllers\ShowArticle;
 use Illuminate\Support\Facades\Route;
 use App\Models\Article;
@@ -7,7 +8,6 @@ use App\Models\Article;
 Route::get('/', function () {
     return view('home');
 });
-Route::get('/foryou', [ShowArticle::class , 'index']);
 Route::get('/category', function () {
     return view('category' ,['articles' => Article::all()]);
 });
@@ -17,9 +17,11 @@ Route::get('/detail', function () {
 Route::get('/autor', function () {
     return view('autor');
 });
-Route::get('/write', function () {
-    return view('write');
-});
 Route::get('/dashboard', function () {
     return view('dashboard');
 });
+
+Route::get('/foryou', [ShowArticle::class , 'index']);
+
+Route::get('/write', [DataArticleController::class, 'create'])->name('write');
+Route::resource('write', DataArticleController::class)->except(['index', 'create']);

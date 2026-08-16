@@ -6,7 +6,7 @@
                 <a href="/detail">
                     <div class="card-artikel w-[45%] h-auto bg-white border cursor-pointer border-gray-200 rounded-md hover:border-gray-300 hover:shadow ease-in-out transition-all duration-500 hover:-translate-y-0.5">
                         <div class="img-artikel relative">
-                            <img src="{{ asset('img/download (2).jpg') }}" alt="thumnail artikel" class="w-full h-80 object-cover rounded-t-md">
+                            <img src="{{ $article->img }}" alt="thumnail artikel" class="w-full h-80 object-cover rounded-t-md">
                             <span class="absolute top-0 bg-blue-700 rounded-md font-Roboto font-bold text-sm text-white py-1 px-3 m-1">{{ $article['category'] }}</span>
                         </div>
                         <div class="info-artikel p-4">
@@ -34,7 +34,7 @@
                     <a href="/detail" class="shrink-0 w-[45%]">
                         <div class="card-artikel w-full h-auto bg-white border cursor-pointer border-gray-200 rounded-md hover:border-gray-300 hover:shadow ease-in-out transition-all duration-500 hover:-translate-y-0.5">
                             <div class="img-artikel relative">
-                                <img src="{{ asset('img/download (2).jpg') }}" alt="thumbnail artikel" class="w-full h-35 object-cover rounded-t-md">
+                                <img src="{{ $article->img  }}" alt="thumbnail artikel" class="w-full h-35 object-cover rounded-t-md">
                                 <span class="absolute top-0 bg-blue-700 rounded-md font-Roboto font-bold text-sm text-white py-1 px-3 m-1">{{ $article->category }}</span>
                             </div>
                             <div class="info-artikel p-3">
@@ -55,7 +55,7 @@
                     <a href="/detail" class="shrink-0">
                         <div class="list-recomend flex items-center justify-around bg-white p-1 border border-gray-200 rounded-md hover:shadow hover:translate-x-1 ease-in-out transition-all duration-500">
                             <span>
-                                <img src="{{ asset('img/download (2).jpg') }}" alt="thumnail artikel" class="w-full h-30 object-cover rounded-md">
+                                <img src="{{ $article->img  }}" alt="thumnail artikel" class="w-30 max-h-20 object-cover rounded-md">
                             </span>
                             <div class="w-70">
                                 <h3 class="font-semibold text-gray-700 font-Open-Sans leading-5 hover:text-blue-700">{{ $article->title }}</h3>
