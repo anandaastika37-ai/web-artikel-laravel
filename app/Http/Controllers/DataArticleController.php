@@ -23,6 +23,7 @@ class DataArticleController extends Controller
         'title'    => ['required','max:255', 'min:50'],
         'img' => ['required','image','mimes:png,jpg,jpeg','max:10048'],
         'category' => 'required',
+        'status' => 'required',
         'autor'    => ['required' , 'max:3' , 'min:1'],
         'body'     => ['required', 'min:150'] ,
         [
@@ -85,6 +86,7 @@ class DataArticleController extends Controller
         'category' => $validated['category'],
         'autor'    => $validated['autor'],
         'body'     => $validated['body'],
+        'status'     => $validated['status'],
         'img'      => $imageUrl,
     ]);
 

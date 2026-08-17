@@ -127,4 +127,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+
+document.addEventListener('alpine:init', () => {
+    Alpine.store('nav', {
+        tab: 'statistik',
+        setTab(tab) {
+            this.tab = tab
+        }
+    })
+})
+
 Alpine.start()

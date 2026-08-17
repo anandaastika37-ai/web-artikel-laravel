@@ -1,53 +1,106 @@
 <x-Layout>
-    <div class="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-24 md:px-8">
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
+    <div class="mx-auto w-full max-w-[2000px] px-4 pb-10 pt-24 md:px-8">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
 
             <!-- LEFT SIDE -->
             <div class="left-side min-w-0">
 
-                <!-- Stats overview banner -->
-                <div class="mb-6 rounded-2xl bg-linear-to-r from-blue-800 via-blue-900 to-slate-900 p-6 text-white shadow-lg md:p-8">
-                    <p class="font-Open-Sans text-xs font-semibold uppercase tracking-wide text-blue-200">Draftly overview</p>
-                    <h1 class="mt-1 font-Open-Sans text-2xl font-bold md:text-3xl">Here's what's happening today</h1>
+                <!-- Upcoming events banner -->
+                <div class="mb-6 rounded-2xl bg-linear-to-r from-blue-800 via-blue-900 to-slate-900 p-5 text-white shadow-lg md:p-7">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-Open-Sans text-xs font-semibold uppercase tracking-wide text-blue-200">Draftly events</p>
+                            <h1 class="mt-1 font-Open-Sans text-2xl font-bold md:text-3xl">Upcoming events for writers</h1>
+                        </div>
+                        <a href="/events"
+                            class="hidden shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 font-Open-Sans text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:flex">
+                            Lihat semua <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
 
-                    <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        <div class="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
-                            <div class="flex items-center gap-1.5 text-blue-200">
-                                <i class="fa-solid fa-newspaper text-xs"></i>
-                                <span class="font-Roboto text-[11px] font-semibold uppercase tracking-wide">Articles</span>
-                            </div>
-                            <p class="mt-2 font-Roboto text-2xl font-bold">{{ $stats['total_articles'] ?? '1,284' }}</p>
-                            <p class="text-xs text-blue-200">+{{ $stats['new_articles'] ?? 12 }} this week</p>
-                        </div>
-                        <div class="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
-                            <div class="flex items-center gap-1.5 text-blue-200">
-                                <i class="fa-solid fa-feather-pointed text-xs"></i>
-                                <span class="font-Roboto text-[11px] font-semibold uppercase tracking-wide">Writers</span>
-                            </div>
-                            <p class="mt-2 font-Roboto text-2xl font-bold">{{ $stats['total_writers'] ?? 356 }}</p>
-                            <p class="text-xs text-blue-200">+{{ $stats['new_writers'] ?? 4 }} this week</p>
-                        </div>
-                        <div class="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
-                            <div class="flex items-center gap-1.5 text-blue-200">
-                                <i class="fa-solid fa-eye text-xs"></i>
-                                <span class="font-Roboto text-[11px] font-semibold uppercase tracking-wide">Reads</span>
-                            </div>
-                            <p class="mt-2 font-Roboto text-2xl font-bold">{{ $stats['total_reads'] ?? '48.2K' }}</p>
-                            <p class="text-xs text-blue-200">this week</p>
-                        </div>
-                        <div class="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
-                            <div class="flex items-center gap-1.5 text-blue-200">
-                                <i class="fa-solid fa-bolt text-xs"></i>
-                                <span class="font-Roboto text-[11px] font-semibold uppercase tracking-wide">New today</span>
-                            </div>
-                            <p class="mt-2 font-Roboto text-2xl font-bold">{{ $stats['new_today'] ?? 7 }}</p>
-                            <p class="text-xs text-blue-200">articles published</p>
-                        </div>
+                    @php
+                        $events = $events ?? [
+                            [
+                                'slug' => 'workshop-menulis-kreatif',
+                                'img' => 'https://picsum.photos/seed/event1/400/300',
+                                'title' => 'Workshop Menulis Kreatif untuk Pemula',
+                                'date_day' => '24',
+                                'date_month' => 'Agu',
+                                'time' => '19.00 - 21.00 WIB',
+                                'location' => 'Online via Zoom',
+                            ],
+                            [
+                                'slug' => 'webinar-seo-blog',
+                                'img' => 'https://picsum.photos/seed/event2/400/300',
+                                'title' => 'Webinar: Optimasi SEO untuk Blog Pribadi',
+                                'date_day' => '29',
+                                'date_month' => 'Agu',
+                                'time' => '15.00 - 16.30 WIB',
+                                'location' => 'Online via Zoom',
+                            ],
+                            [
+                                'slug' => 'writing-sprint-komunitas',
+                                'img' => 'https://picsum.photos/seed/event3/400/300',
+                                'title' => 'Writing Sprint Bareng Komunitas Draftly',
+                                'date_day' => '02',
+                                'date_month' => 'Sep',
+                                'time' => '20.00 - 22.00 WIB',
+                                'location' => 'Discord Draftly',
+                            ],
+                            [
+                                'slug' => 'bedah-naskah-penulis-senior',
+                                'img' => 'https://picsum.photos/seed/event4/400/300',
+                                'title' => 'Bedah Naskah bersama Penulis Senior',
+                                'date_day' => '07',
+                                'date_month' => 'Sep',
+                                'time' => '13.00 - 15.00 WIB',
+                                'location' => 'Perpustakaan Kota, Jakarta',
+                            ],
+                            [
+                                'slug' => 'kelas-copywriting-pemula',
+                                'img' => 'https://picsum.photos/seed/event5/400/300',
+                                'title' => 'Kelas Copywriting untuk Pemula',
+                                'date_day' => '12',
+                                'date_month' => 'Sep',
+                                'time' => '10.00 - 12.00 WIB',
+                                'location' => 'Online via Zoom',
+                            ],
+                        ];
+                    @endphp
+                    <div class="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1">
+                        @foreach ($events as $event)
+                            <a href="/events/{{ $event['slug'] }}" class="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[31%]">
+                                <div
+                                    class="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15">
+                                    <div class="relative">
+                                        <img src="{{ $event['img'] }}" alt="{{ $event['title'] }}"
+                                            class="h-28 w-full object-cover">
+                                        <div
+                                            class="absolute left-2 top-2 flex flex-col items-center rounded-lg bg-white px-2 py-1 leading-none text-blue-900 shadow">
+                                            <span class="font-Roboto text-sm font-bold">{{ $event['date_day'] }}</span>
+                                            <span
+                                                class="font-Roboto text-[10px] font-semibold uppercase">{{ $event['date_month'] }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-1 flex-col p-3">
+                                        <h3 class="line-clamp-2 font-Open-Sans text-sm font-bold text-white">
+                                            {{ $event['title'] }}</h3>
+                                        <p class="mt-1.5 flex items-center gap-1.5 text-xs text-blue-200">
+                                            <i class="fa-solid fa-clock w-3 text-[10px]"></i> {{ $event['time'] }}
+                                        </p>
+                                        <p class="mt-1 flex items-center gap-1.5 text-xs text-blue-200">
+                                            <i class="fa-solid fa-location-dot w-3 text-[10px]"></i>
+                                            {{ $event['location'] }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
                     </div>
                 </div>
 
                 <!-- Article grid -->
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     @foreach ($articles as $article)
                         <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
                             @click="location.href = '/detail'" @keydown.enter="location.href = '/detail'"
@@ -55,7 +108,7 @@
                             class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                             <div class="relative">
                                 <img src="{{ $article->img }}" alt="{{ $article['title'] }}"
-                                    class="h-52 w-full object-cover">
+                                    class="h-64 w-full object-cover">
                                 <span
                                     class="absolute left-3 top-3 rounded-md bg-blue-700 px-3 py-1 font-Roboto text-xs font-bold text-white">{{ $article['category'] }}</span>
                             </div>

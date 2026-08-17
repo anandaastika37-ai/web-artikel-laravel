@@ -22,6 +22,6 @@ class ArticleFactory extends Factory
             'body' => fake()->paragraph(),
             'autor' => fake()->name(),
             'category' => fake()->sentence(1 , false),
-        ];
-    }
+            'status' => fake()->randomElement($array = ['draft','public'])
+    ];}
 }
