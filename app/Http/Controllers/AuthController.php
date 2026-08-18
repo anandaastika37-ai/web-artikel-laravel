@@ -58,7 +58,7 @@ class AuthController extends Controller
             ],
         ]);
         $user = User::create([
-            'fullname' => $data['name'],
+            'fullname' => $data['fullname'],
             'username' => $data['username'],
             'email' => $data['email'],
             'age' => $data['age'],
@@ -67,5 +67,37 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
         return redirect('/dashboard');
+    }
+        public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required'],
+            'password' => ['required'],
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            return redirect('/foryou');
+        }
+
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ])->onlyInput('username');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 }

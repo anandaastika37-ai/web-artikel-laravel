@@ -55,6 +55,7 @@
 
                 <form action="{{ route('write.store') }}" method="POST" enctype="multipart/form-data"
                     class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
+                    <input type="hidden" name="origin" value="{{ old('origin', url()->previous()) }}">
                     <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-amber-400"></div>
                     @csrf
 
@@ -63,13 +64,20 @@
                         <!-- MAIN COMPOSE COLUMN -->
                         <div class="p-6 md:p-10 border-b lg:border-b-0 border-slate-200">
 
-                            <!-- Author -->
+                            <!-- Author (current user) -->
                             <div class="mb-6">
-                                <label for="autor" class="font-ui text-xs font-medium uppercase tracking-wide text-slate-500 mb-1.5 block">Author</label>
-                                <input type="text" id="autor" name="autor" value="{{ old('autor') }}"
-                                    placeholder="Your name"
-                                    class="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                                @error('autor')
+                                <label for="username" class="font-ui text-xs font-medium uppercase tracking-wide text-slate-500 mb-1.5 block">Posting as</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold uppercase text-white">
+                                            {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
+                                        </span>
+                                    </span>
+                                    <input type="text" id="username" name="username"
+                                        value="{{ auth()->user()->username }}" readonly
+                                        class="w-full cursor-default rounded-lg border border-slate-200 bg-slate-50 pl-11 pr-3.5 py-2.5 font-ui text-sm font-medium text-slate-700 focus:outline-none">
+                                </div>
+                                @error('username')
                                     <p class="mt-1.5 text-sm font-ui text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
@@ -208,7 +216,7 @@
 
                             <!-- Actions -->
                             <div class="mt-auto pt-2 flex items-center gap-3">
-                                <a href="{{ url()->previous() }}" class="flex-1 text-center rounded-lg border border-slate-200 py-2.5 font-ui text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">Cancel</a>
+                                <a href="{{ old('origin', url()->previous()) }}" class="flex-1 text-center rounded-lg border border-slate-200 py-2.5 font-ui text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">Cancel</a>
                                 <button type="submit"
                                     class="flex-1 rounded-lg bg-blue-600 py-2.5 font-ui text-sm font-semibold text-white shadow-sm shadow-blue-600/30 hover:bg-blue-700 hover:shadow-md transition-all"
                                     x-text="status === 'published' ? 'Publish' : 'Save Draft'">Save Draft</button>

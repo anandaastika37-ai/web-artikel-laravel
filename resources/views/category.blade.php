@@ -51,7 +51,7 @@
                                 {{ $article['title'] }}</h3>
                             <a href="/autor" @click.stop
                                 class="mt-1.5 inline-flex items-center gap-1 font-Open-Sans text-sm font-semibold text-slate-600 hover:text-blue-700">
-                                <i class="fa-solid fa-feather-pointed text-xs"></i> {{ $article['autor'] }}
+                                <i class="fa-solid fa-feather-pointed text-xs"></i> {{ $article->user->username }}
                             </a>
                             <p class="mt-2 line-clamp-2 text-sm text-slate-500">
                                 {{ Str::limit($article['body'], 150) }}</p>

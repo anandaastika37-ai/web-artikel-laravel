@@ -6,6 +6,7 @@ use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Auth;
 
 class DataArticleController extends Controller
 {
@@ -19,38 +20,56 @@ class DataArticleController extends Controller
     }
    public function store(Request $request)
 {
-    $validated = $request->validate([
-        'title'    => ['required','max:255', 'min:50'],
-        'img' => ['required','image','mimes:png,jpg,jpeg','max:10048'],
-        'category' => 'required',
-        'status' => 'required',
-        'autor'    => ['required' , 'max:50' , 'min:5'],
-        'body'     => ['required', 'min:150'] ,
+        $validated = $request->validate(
         [
-        // Title
-        'title.required' => 'Judul artikel wajib diisi.',
-        'title.min' => 'Judul artikel minimal 50 karakter.',
-        'title.max' => 'Judul artikel maksimal 255 karakter.',
+            'title' => [
+                'required',
+                'string',
+                'max:255',
+                'min:10',
+            ],
 
-        // Image
-        'img.required' => 'Gambar artikel wajib diupload.',
-        'img.image' => 'File yang diupload harus berupa gambar.',
-        'img.mimes' => 'Format gambar harus PNG, JPG, atau JPEG.',
-        'img.max' => 'Ukuran gambar maksimal 10 MB.',
+            'img' => [
+                'required',
+                'image',
+                'mimes:png,jpg,jpeg',
+                'max:10048',
+            ],
 
-        // Category
-        'category.required' => 'Kategori artikel wajib dipilih.',
+            'category' => [
+                'required',
+            ],
 
-        // Author
-        'autor.required' => 'Nama author wajib diisi.',
-        'autor.min' => 'Nama author minimal 5 karakter.',
-        'autor.max' => 'Nama author maksimal 50 karakter.',
+            'status' => [
+                'required',
+                'in:draft,published',
+            ],
 
-        // Body
-        'body.required' => 'Isi artikel wajib diisi.',
-        'body.min' => 'Isi artikel minimal 150 karakter.',
+            'body' => [
+                'required',
+                'string',
+                'min:150',
+            ],
+        ],
+        [
+            'title.required' => 'Judul artikel wajib diisi.',
+            'title.min' => 'Judul artikel minimal 10 karakter.',
+            'title.max' => 'Judul artikel maksimal 255 karakter.',
+
+            'img.required' => 'Gambar artikel wajib diupload.',
+            'img.image' => 'File yang diupload harus berupa gambar.',
+            'img.mimes' => 'Format gambar harus PNG, JPG, atau JPEG.',
+            'img.max' => 'Ukuran gambar maksimal 10 MB.',
+
+            'category.required' => 'Kategori artikel wajib dipilih.',
+
+            'status.required' => 'Status artikel wajib dipilih.',
+
+            'body.required' => 'Isi artikel wajib diisi.',
+            'body.min' => 'Isi artikel minimal 150 karakter.',
         ]
-    ]);
+    );
+
 
     $cloudName = config('services.cloudinary.cloud_name');
     $apiKey    = config('services.cloudinary.api_key');
@@ -84,7 +103,7 @@ class DataArticleController extends Controller
         'title'    => $validated['title'],
         'slug'     => Str::slug($validated['title']),
         'category' => $validated['category'],
-        'autor'    => $validated['autor'],
+        'user_id' => Auth::id(),
         'body'     => $validated['body'],
         'status'     => $validated['status'],
         'img'      => $imageUrl,

@@ -34,7 +34,31 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8"
                 x-data="{ showPassword: false, submitting: false }">
-                <form action="#" method="POST" @submit="submitting = true" class="flex flex-col gap-5">
+
+                {{-- General error notification --}}
+                @if ($errors->any())
+                    <div class="mb-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+                        <svg class="h-4 w-4 shrink-0 text-red-500 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l6.518 11.598c.75 1.334-.213 2.986-1.743 2.986H3.482c-1.53 0-2.493-1.652-1.743-2.986L8.257 3.1zM11 13a1 1 0 10-2 0 1 1 0 002 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <div class="font-ui text-sm text-red-700">
+                            @if ($errors->count() === 1)
+                                {{ $errors->first() }}
+                            @else
+                                <p class="font-medium mb-1">Login gagal, periksa kembali:</p>
+                                <ul class="list-disc list-inside space-y-0.5">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </div>
+                    </div>
+                @endif
+
+                <form action="{{ route('login.process') }}" method="POST" @submit="submitting = true" class="flex flex-col gap-5">
                     @csrf
 
                     <!-- Email -->
@@ -51,9 +75,13 @@
                                 </svg>
                             </span>
                             <input type="email" id="email" name="email" required autocomplete="email"
-                                placeholder="you@example.com"
-                                class="w-full rounded-lg border border-slate-200 pl-10 pr-3.5 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                value="{{ old('email') }}" placeholder="you@example.com"
+                                class="w-full rounded-lg border pl-10 pr-3.5 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition
+                                @error('email') border-red-300 focus:ring-red-500 focus:border-red-500 @else border-slate-200 focus:ring-blue-500 focus:border-blue-500 @enderror">
                         </div>
+                        @error('email')
+                            <p class="mt-1.5 font-ui text-xs text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <!-- Password -->
@@ -73,7 +101,8 @@
                             </span>
                             <input :type="showPassword ? 'text' : 'password'" id="password" name="password" required
                                 autocomplete="current-password" placeholder="••••••••"
-                                class="w-full rounded-lg border border-slate-200 pl-10 pr-10 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                class="w-full rounded-lg border pl-10 pr-10 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition
+                                @error('password') border-red-300 focus:ring-red-500 focus:border-red-500 @else border-slate-200 focus:ring-blue-500 focus:border-blue-500 @enderror">
                             <button type="button" @click="showPassword = !showPassword"
                                 class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600">
                                 <svg x-show="!showPassword" class="h-4 w-4" viewBox="0 0 20 20" fill="none">
@@ -89,6 +118,9 @@
                                 </svg>
                             </button>
                         </div>
+                        @error('password')
+                            <p class="mt-1.5 font-ui text-xs text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <!-- Remember me -->

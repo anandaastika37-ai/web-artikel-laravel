@@ -68,7 +68,7 @@
                         ];
                     @endphp
                     <div class="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1">
-                        @foreach ($events as $event)
+                        @forelse ($events as $event)
                             <a href="/events/{{ $event['slug'] }}" class="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[31%]">
                                 <div
                                     class="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15">
@@ -95,13 +95,20 @@
                                     </div>
                                 </div>
                             </a>
-                        @endforeach
+                        @empty
+                            <div
+                                class="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/5 px-6 py-8 text-center">
+                                <i class="fa-regular fa-calendar-xmark text-2xl text-blue-200"></i>
+                                <p class="font-Open-Sans text-sm font-semibold text-white">Belum ada event mendatang</p>
+                                <p class="text-xs text-blue-200">Pantau terus halaman ini untuk event terbaru dari Draftly.</p>
+                            </div>
+                        @endforelse
                     </div>
                 </div>
 
                 <!-- Article grid -->
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    @foreach ($articles as $article)
+                    @forelse ($articles as $article)
                         <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
                             @click="location.href = '/detail'" @keydown.enter="location.href = '/detail'"
                             role="link" tabindex="0"
@@ -118,7 +125,7 @@
                                     {{ $article['title'] }}</h3>
                                 <a href="/autor" @click.stop
                                     class="mt-1.5 inline-flex items-center gap-1 font-Open-Sans text-sm font-semibold text-slate-600 hover:text-blue-700">
-                                    <i class="fa-solid fa-feather-pointed text-xs"></i> {{ $article['autor'] }}
+                                    <i class="fa-solid fa-feather-pointed text-xs"></i> {{ $article->user->username }}
                                 </a>
                                 <p class="mt-2 line-clamp-2 text-sm text-slate-500">
                                     {{ Str::limit($article['body'], 150) }}</p>
@@ -142,7 +149,18 @@
                                 </div>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                        <div
+                            class="col-span-full flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
+                            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                                <i class="fa-solid fa-newspaper text-xl"></i>
+                            </div>
+                            <h3 class="font-Open-Sans text-lg font-bold text-slate-800">Belum ada artikel</h3>
+                            <p class="max-w-sm text-sm text-slate-500">
+                                Artikel baru dari para penulis Draftly akan muncul di sini. Coba cek lagi nanti, ya.
+                            </p>
+                        </div>
+                    @endforelse
                 </div>
             </div>
 
@@ -154,7 +172,7 @@
                     <div class="trending-article rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Trending Article</h2>
                         <div class="container-card-trending mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
-                            @foreach ($trending as $article)
+                            @forelse ($trending as $article)
                                 <a href="/detail" class="w-[70%] shrink-0 snap-start sm:w-[45%]">
                                     <div
                                         class="overflow-hidden rounded-xl border border-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow">
@@ -169,7 +187,7 @@
                                                 {{ Str::limit($article->title, 30) }}</h3>
                                             <span
                                                 class="mt-1 flex items-center gap-1 font-Open-Sans text-xs font-semibold text-slate-500">
-                                                <i class="fa-solid fa-feather-pointed"></i>{{ $article->autor }}
+                                                <i class="fa-solid fa-feather-pointed"></i>{{ $article->user->username }}
                                             </span>
                                             <p class="mt-1 line-clamp-2 text-xs text-slate-500">
                                                 {{ Str::limit($article->body, 50) }}</p>
@@ -178,7 +196,13 @@
                                         </div>
                                     </div>
                                 </a>
-                            @endforeach
+                            @empty
+                                <div
+                                    class="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
+                                    <i class="fa-solid fa-fire-flame-simple text-xl text-slate-300"></i>
+                                    <p class="text-sm font-medium text-slate-500">Belum ada artikel trending</p>
+                                </div>
+                            @endforelse
                         </div>
                     </div>
 
@@ -187,7 +211,7 @@
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Recommended</h2>
                         <div
                             class="container-list-trending mt-3 flex max-h-[420px] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-2">
-                            @foreach ($recomand as $article)
+                            @forelse ($recomand as $article)
                                 <a href="/detail" class="block">
                                     <div
                                         class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2 transition-all duration-300 hover:translate-x-1 hover:shadow">
@@ -197,12 +221,17 @@
                                             <h3
                                                 class="truncate font-Open-Sans text-sm font-semibold text-slate-800 hover:text-blue-700">
                                                 {{ $article->title }}</h3>
-                                            <p class="truncate text-xs text-slate-500">{{ $article->autor }}</p>
+                                            <p class="truncate text-xs text-slate-500">{{ $article->user?->username }}</p>
                                             <p class="text-xs font-medium text-blue-600">{{ $article->category }}</p>
                                         </div>
                                     </div>
                                 </a>
-                            @endforeach
+                            @empty
+                                <div class="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
+                                    <i class="fa-regular fa-compass text-xl text-slate-300"></i>
+                                    <p class="text-sm font-medium text-slate-500">Belum ada rekomendasi</p>
+                                </div>
+                            @endforelse
                         </div>
                     </div>
 
