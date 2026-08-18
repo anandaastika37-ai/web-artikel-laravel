@@ -24,7 +24,7 @@ class DataArticleController extends Controller
         'img' => ['required','image','mimes:png,jpg,jpeg','max:10048'],
         'category' => 'required',
         'status' => 'required',
-        'autor'    => ['required' , 'max:3' , 'min:1'],
+        'autor'    => ['required' , 'max:50' , 'min:5'],
         'body'     => ['required', 'min:150'] ,
         [
         // Title
@@ -43,8 +43,8 @@ class DataArticleController extends Controller
 
         // Author
         'autor.required' => 'Nama author wajib diisi.',
-        'autor.min' => 'Nama author minimal 3 karakter.',
-        'autor.max' => 'Nama author maksimal 100 karakter.',
+        'autor.min' => 'Nama author minimal 5 karakter.',
+        'autor.max' => 'Nama author maksimal 50 karakter.',
 
         // Body
         'body.required' => 'Isi artikel wajib diisi.',

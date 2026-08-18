@@ -22,6 +22,15 @@
 </head>
 
 <body class="min-h-screen bg-slate-100">
+    @if ($errors->any())
+        <div class="rounded-lg bg-red-50 border border-red-200 p-4">
+            <ul class="text-sm text-red-600 space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <div class="min-h-screen w-full flex items-center justify-center p-4 sm:p-8 py-10">
         <div class="w-full max-w-lg">
 
@@ -40,23 +49,23 @@
                     submitting: false,
                     get passwordsMatch() { return this.confirmPassword.length > 0 && this.password === this.confirmPassword }
                 }">
-                <form action="#" method="POST" @submit="submitting = true" class="flex flex-col gap-5">
+                <form action="{{ route('register') }}" method="POST" @submit="submitting = true" class="flex flex-col gap-5">
                     @csrf
 
                     <!-- Name + Username -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="name"
+                            <label for="fullname"
                                 class="font-ui text-xs font-medium uppercase tracking-wide text-slate-500 mb-1.5 block">Full
                                 name</label>
-                            <input type="text" id="name" name="name" required autocomplete="name"
+                            <input type="text" id="fullname" name="fullname" required autocomplete="off"
                                 placeholder="Jane Doe"
                                 class="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                         </div>
                         <div>
                             <label for="username"
                                 class="font-ui text-xs font-medium uppercase tracking-wide text-slate-500 mb-1.5 block">Username</label>
-                            <input type="text" id="username" name="username" required autocomplete="username"
+                            <input type="text" id="username" name="username" required autocomplete="off"
                                 placeholder="janedoe"
                                 class="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 font-ui text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                         </div>

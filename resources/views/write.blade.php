@@ -147,13 +147,13 @@
                                         <select name="category" id="category"
                                             class="w-full appearance-none rounded-lg border border-slate-200 bg-white pl-3.5 pr-9 py-2.5 font-ui text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                                             <option value="">Select</option>
-                                            <option value="news" {{ old('category') == 'news' ? 'selected' : '' }}>News</option>
-                                            <option value="technology" {{ old('category') == 'technology' ? 'selected' : '' }}>Technology</option>
-                                            <option value="sports" {{ old('category') == 'sports' ? 'selected' : '' }}>Sports</option>
-                                            <option value="entertainment" {{ old('category') == 'entertainment' ? 'selected' : '' }}>Entertainment</option>
-                                            <option value="gaming" {{ old('category') == 'gaming' ? 'selected' : '' }}>Gaming</option>
-                                            <option value="education" {{ old('category') == 'education' ? 'selected' : '' }}>Education</option>
-                                            <option value="lifestyle" {{ old('category') == 'lifestyle' ? 'selected' : '' }}>Lifestyle</option>
+                                            <option value="News" {{ old('category') == 'News' ? 'selected' : '' }}>News</option>
+                                            <option value="Technology" {{ old('category') == 'Technology' ? 'selected' : '' }}>Technology</option>
+                                            <option value="Sports" {{ old('category') == 'Sports' ? 'selected' : '' }}>Sports</option>
+                                            <option value="Entertainment" {{ old('category') == 'Entertainment' ? 'selected' : '' }}>Entertainment</option>
+                                            <option value="Gaming" {{ old('category') == 'Gaming' ? 'selected' : '' }}>Gaming</option>
+                                            <option value="Education" {{ old('category') == 'Education' ? 'selected' : '' }}>Education</option>
+                                            <option value="Lifestyle" {{ old('category') == 'Lifestyle' ? 'selected' : '' }}>Lifestyle</option>
                                         </select>
                                         <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
                                             viewBox="0 0 20 20" fill="none">

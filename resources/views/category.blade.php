@@ -1,7 +1,7 @@
 <x-Layout>
     <x-Navcategory />
 
-    <div class="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-32 md:px-8 md:pt-36">
+    <div class="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-28 md:pr-8 md:pl-72 md:pt-24">
 
         <!-- Header -->
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -33,7 +33,7 @@
             </div>
         @else
             <!-- Article grid -->
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($articles as $article)
                     <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
                         @click="location.href = '/detail'" @keydown.enter="location.href = '/detail'"

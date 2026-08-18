@@ -21,7 +21,7 @@ class ArticleFactory extends Factory
             'slug' => Str::slug(fake()->sentence()),
             'body' => fake()->paragraph(),
             'autor' => fake()->name(),
-            'category' => fake()->sentence(1 , false),
+            'category' => fake()->randomElement($array = ['News' , 'Technology' , 'Sports' , 'Entertainment' , 'Gaming' , 'Education' , 'Lifestyle']),
             'status' => fake()->randomElement($array = ['draft','public'])
     ];}
 }

@@ -14,3 +14,4 @@ class ShowArticle extends Controller
         return view('foryou' , ['articles' => $article , 'trending' => $trendiArtikel , 'recomand' => $recomandArtikel]);
     }
 }
+
