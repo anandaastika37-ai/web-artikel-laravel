@@ -110,7 +110,7 @@
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     @forelse ($articles as $article)
                         <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
-                            @click="location.href = '/detail'" @keydown.enter="location.href = '/detail'"
+                            @click="location.href = '{{ route('article.detail', $article->slug) }}'" @keydown.enter="location.href = '{{route('article.detail', $article->slug) }}'"
                             role="link" tabindex="0"
                             class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                             <div class="relative">
@@ -172,8 +172,8 @@
                     <div class="trending-article rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Trending Article</h2>
                         <div class="container-card-trending mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
-                            @forelse ($trending as $article)
-                                <a href="/detail" class="w-[70%] shrink-0 snap-start sm:w-[45%]">
+                            @forelse ($articles as $article)
+                                <a href="{{route('article.detail', $article->slug) }}" class="w-[70%] shrink-0 snap-start sm:w-[45%]">
                                     <div
                                         class="overflow-hidden rounded-xl border border-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow">
                                         <div class="relative">
@@ -211,8 +211,8 @@
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Recommended</h2>
                         <div
                             class="container-list-trending mt-3 flex max-h-[420px] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-2">
-                            @forelse ($recomand as $article)
-                                <a href="/detail" class="block">
+                            @forelse ($articles as $article)
+                                <a href="{{route('article.detail', $article->slug) }}}}" class="block">
                                     <div
                                         class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2 transition-all duration-300 hover:translate-x-1 hover:shadow">
                                         <img src="{{ $article->img }}" alt="{{ $article->title }}"

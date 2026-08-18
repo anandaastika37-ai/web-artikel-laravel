@@ -289,17 +289,17 @@
                                 </div>
                                 <div class="flex gap-2 border-slate-100 p-4">
                                     <button
-                                        class="flex-4 flex items-center justify-center gap-2 py-3 bg-emerald-600 text-white rounded-md  hover:bg-emerald-400 transition-colors font-Open-Sans text-xs font-semibold"
+                                        class="flex-4 flex cursor-pointer items-center justify-center gap-2 py-3 bg-emerald-600 text-white rounded-md  hover:bg-emerald-400 transition-colors font-Open-Sans text-xs font-semibold"
                                         title="Publikasikan">
                                         <i class="fa-solid fa-paper-plane text-sm"></i> Publikasikan
                                     </button>
                                     <button
-                                        class="flex-1 flex items-center justify-center gap-2 py-3 bg-blue-100 text-blue-800 rounded-md hover:text-blue-600 hover:bg-blue-200 transition-colors font-Open-Sans text-xs font-semibold border border-blue-200"
+                                        class="flex-1 flex items-center cursor-pointer justify-center gap-2 py-3 bg-blue-100 text-blue-800 rounded-md hover:text-blue-600 hover:bg-blue-200 transition-colors font-Open-Sans text-xs font-semibold border border-blue-200"
                                         title="Edit">
                                         <i class="fa-solid fa-pen text-sm"></i>
                                     </button>
                                     <button
-                                        class="btn-delete flex-1 flex items-center justify-center gap-2 py-3 bg-red-100 text-red-800 rounded-md hover:text-red-600 hover:bg-red-200 transition-colors font-Open-Sans text-xs font-semibold border border-red-200"
+                                        class="btn-delete flex-1 flex cursor-pointer items-center justify-center gap-2 py-3 bg-red-100 text-red-800 rounded-md hover:text-red-600 hover:bg-red-200 transition-colors font-Open-Sans text-xs font-semibold border border-red-200"
                                         title="Hapus" data-title="10 Tips Produktivitas Kerja dari Rumah">
                                         <i class="fa-solid fa-trash text-sm"></i>
                                     </button>

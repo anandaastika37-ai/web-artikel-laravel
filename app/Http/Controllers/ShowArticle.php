@@ -7,11 +7,30 @@ use Illuminate\Http\Request;
 
 class ShowArticle extends Controller
 {
-    public function index(){
-        $article = Article::all();
-        $trendiArtikel = Article::limit(5)->get();
-        $recomandArtikel = Article::limit(10)->get();
-        return view('foryou' , ['articles' => $article , 'trending' => $trendiArtikel , 'recomand' => $recomandArtikel]);
+    public function index()
+    {
+        $articles = Article::with('user')
+            ->where('status', 'published')
+            ->latest()
+            ->get();
+
+        return view('foryou', compact('articles'));
+    }
+
+
+    public function show($slug)
+    {
+        $article = Article::with('user')
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $related = Article::where('category', $article->category)
+            ->where('id', '!=', $article->id)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('detail', compact('article', 'related'));
     }
 }
 

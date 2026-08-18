@@ -1,34 +1,4 @@
 <x-Layout>
-    @php
-        // Fallback dummy data so this view previews on its own; remove once the
-        // controller passes a real $article (and optionally $related) in.
-        $article = $article ?? (object) [
-            'title' => 'Menyelami Masa Depan Kecerdasan Buatan dalam Kehidupan Sehari-hari',
-            'img' => 'https://picsum.photos/seed/article-detail/1400/800',
-            'category' => 'Technology',
-            'autor' => 'Ayu Kartika',
-            'autor_bio' => 'Menulis tentang teknologi dan inovasi untuk Draftly.',
-            'created_at' => now()->subDays(2),
-            'body' => '
-                <p>Kecerdasan buatan bukan lagi sekadar wacana futuristik. Ia sudah hadir diam-diam di banyak sudut rutinitas kita, mulai dari rekomendasi tontonan hingga asisten yang membantu menulis pesan singkat. Pertanyaannya bukan lagi "kapan AI akan mengubah hidup kita", melainkan "seberapa jauh kita menyadari perubahan yang sudah terjadi".</p>
-                <h2>Dari alat bantu menjadi mitra kerja</h2>
-                <p>Di banyak kantor, AI kini berperan sebagai mitra kerja yang bisa diajak berdiskusi, bukan sekadar alat otomatisasi. Tim menggunakannya untuk merangkum rapat, menyusun draf awal dokumen, atau memeriksa ulang logika sebuah argumen sebelum dipresentasikan.</p>
-                <p>Pergeseran ini menuntut keterampilan baru: kemampuan memberi instruksi yang jelas, mengevaluasi hasil secara kritis, dan tahu kapan harus mempercayai versus mempertanyakan jawaban yang diberikan.</p>
-                <blockquote>Alat yang paling berguna bukan yang menggantikan pemikiran kita, melainkan yang membuat kita berpikir lebih jernih.</blockquote>
-                <h2>Tantangan yang masih tersisa</h2>
-                <p>Meski kemajuannya pesat, sejumlah tantangan tetap relevan: bagaimana menjaga privasi data, memastikan hasil yang adil untuk semua kelompok pengguna, dan menghindari ketergantungan berlebihan pada sistem yang belum tentu selalu benar.</p>
-                <p>Masa depan yang ideal kemungkinan besar bukan tentang AI menggantikan manusia sepenuhnya, tetapi tentang kolaborasi yang saling melengkapi — di mana mesin menangani pekerjaan repetitif, dan manusia berfokus pada penilaian, empati, dan konteks yang sulit ditiru oleh algoritma.</p>
-            ',
-        ];
-
-        $related = $related ?? collect([
-            (object) ['img' => 'https://picsum.photos/seed/related1/200/200', 'title' => 'Bagaimana AI Mengubah Cara Kita Menulis', 'autor' => 'Bima Saputra', 'category' => 'Technology'],
-            (object) ['img' => 'https://picsum.photos/seed/related2/200/200', 'title' => 'Panduan Produktivitas dengan Bantuan AI', 'autor' => 'Citra Dewi', 'category' => 'Lifestyle'],
-            (object) ['img' => 'https://picsum.photos/seed/related3/200/200', 'title' => 'Etika di Balik Model Bahasa Modern', 'autor' => 'Doni Pratama', 'category' => 'Education'],
-        ]);
-
-        $readingTime = max(1, (int) ceil(str_word_count(strip_tags($article->body)) / 200));
-    @endphp
 
     <div class="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-24 md:px-8">
 
@@ -40,6 +10,9 @@
             <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
             <span class="truncate text-slate-400">{{ Str::limit($article->title, 40) }}</span>
         </nav>
+
+
+
 
         <!-- Article head -->
         <div class="max-w-3xl">
@@ -57,7 +30,7 @@
                 <span class="text-slate-300">•</span>
                 <span>{{ $article->created_at->translatedFormat('d F Y') }}</span>
                 <span class="text-slate-300">•</span>
-                <span>{{ $readingTime }} min read</span>
+                {{-- <span>{{ $readingTime }} min read</span> --}}
             </div>
         </div>
 
@@ -76,7 +49,6 @@
                     class="font-Roboto text-base leading-8 text-slate-600 [&>blockquote]:mt-6 [&>blockquote]:border-l-4 [&>blockquote]:border-blue-200 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-slate-500 [&>h2]:mt-8 [&>h2]:font-Open-Sans [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-slate-900 [&>p]:mt-4 [&>ul]:mt-4 [&>ul]:list-disc [&>ul]:pl-5">
                     {!! $article->body !!}
                 </article>
-
                 <!-- Reaction bar -->
                 <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-4">
                     <div class="flex items-center gap-3">
@@ -115,7 +87,7 @@
                     </span>
                     <div class="min-w-0">
                         <p class="font-Open-Sans text-base font-bold text-slate-900">{{ $article->autor }}</p>
-                        <p class="mt-0.5 text-sm text-slate-500">{{ $article->autor_bio }}</p>
+                        {{-- <p class="mt-0.5 text-sm text-slate-500">{{ $article->autor_bio }}</p> --}}
                     </div>
                     <a href="/autor"
                         class="ml-auto shrink-0 rounded-full border border-slate-200 px-4 py-2 font-Roboto text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700">Lihat

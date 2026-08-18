@@ -12,9 +12,6 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/detail', function () {
-    return view('detail');
-});
 
 Route::get('/autor', function () {
     return view('autor');
@@ -34,6 +31,9 @@ Route::get('/category', [CategoryArticle::class, 'index'])
 Route::get('/category/{category}', [CategoryArticle::class, 'category'])
     ->name('category.show');
 
+
+Route::get('/detail/{slug}', [ShowArticle::class, 'show'])
+    ->name('article.detail');
 
 // Authentication
 Route::get('/login', [AuthController::class, 'showLogin'])

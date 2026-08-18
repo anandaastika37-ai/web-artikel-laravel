@@ -36,7 +36,7 @@
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($articles as $article)
                     <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
-                        @click="location.href = '/detail'" @keydown.enter="location.href = '/detail'"
+                        @click="location.href = '{{route('article.detail', $article->slug) }}'" @keydown.enter="location.href = '{{route('article.detail', $article->slug) }}}}'"
                         role="link" tabindex="0"
                         class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                         <div class="relative">
