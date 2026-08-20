@@ -37,4 +37,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Article::class);
     }
+
+    public function articleLikes(){
+        return $this->hasMany(ArticleLike::class);
+    }
+    public function articleSaves(){
+        return $this->hasMany(ArticleSave::class);
+    }
 }

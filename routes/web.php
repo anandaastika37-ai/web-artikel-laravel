@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\ArticleSaveController;
+use App\Http\Controllers\ArtikelLikeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryArticle;
 use App\Http\Controllers\DataArticleController;
 use App\Http\Controllers\ShowArticle;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Article;
 
@@ -17,11 +20,7 @@ Route::get('/autor', function () {
     return view('autor');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard', [
-        'articles' => Article::all()
-    ]);
-});
+Route::get('/dashboard', [DashboardController::class , 'index']);
 
 Route::get('/foryou', [ShowArticle::class, 'index']);
 
@@ -50,8 +49,13 @@ Route::post('/register', [AuthController::class, 'register'])
     ->middleware('guest');
 
 
+
+
 // User harus login
 Route::middleware('auth')->group(function () {
+
+    Route::patch('/articles/{article}/toggle-status', [DataArticleController::class, 'toggleStatus'])
+    ->name('admin.articles.toggle-status');
 
     Route::resource('write', DataArticleController::class)
         ->except(['index', 'create']);
@@ -61,4 +65,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    Route::post('/article/{article}/like', [ArtikelLikeController::class, 'toggle'])
+        ->name('articles.like');
+    Route::post('/articles/{article}/save', [ArticleSaveController::class, 'toggle'])
+        ->name('articles.save');
 });

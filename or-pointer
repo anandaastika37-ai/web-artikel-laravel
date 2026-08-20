@@ -1,0 +1,53 @@
+[33mcommit f987859340e9ba9c54d81b8eb9b88b6b3a73e72b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Tue Aug 18 20:11:53 2026 +0800
+
+    menambahkan fitur detail
+
+[33mcommit 809976e90d3d5d9e82d5f7fdb6502d045f4f4959[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Tue Aug 18 19:25:52 2026 +0800
+
+    menghubungkan user dengan artikel
+
+[33mcommit 1fd983a13441ca289605bfa0f912f0ec44db0626[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Tue Aug 18 14:43:51 2026 +0800
+
+    menambahkan auth
+
+[33mcommit 27f986fb8af0189540eef99794a4bb2653dd0789[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Mon Aug 17 16:37:26 2026 +0800
+
+    membuat tampilan dashboard
+
+[33mcommit c1881ed2d76a57a3e57c24e37e61a666b328850f[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Sun Aug 16 20:09:59 2026 +0800
+
+    dashboard
+
+[33mcommit 0baeb99a60d9a562e147a7c0510097035ee8469d[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Sun Aug 16 14:07:53 2026 +0800
+
+    menghubungkan laravel dengan cloudry untuk penyimpanan data foto
+
+[33mcommit 6f91dd63a0b9d57481eb2c14d78173054605c67b[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Sat Aug 15 16:05:22 2026 +0800
+
+    selesai membuat halaman foryou dan category
+
+[33mcommit 65f98c501fe062067e85d7542a43dbf8f4a395c7[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Fri Aug 14 14:01:08 2026 +0800
+
+    database sudah dibuat
+
+[33mcommit 6ec18f617d83f8d4987ed98e2b8d90ce2ae3c3de[m
+Author: goldenWind <anandaastika37@gmail.com>
+Date:   Wed Aug 12 21:26:55 2026 +0800
+
+    membuat component navbar

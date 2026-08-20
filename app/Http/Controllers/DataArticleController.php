@@ -127,4 +127,12 @@ class DataArticleController extends Controller
     public function destroy(string $id)
     {
     }
+    public function toggleStatus(Article $article)
+    {
+        $article->update([
+            'status' => $article->status === 'public' ? 'draft' : 'public',
+        ]);
+
+        return back()->with('success', 'Status artikel berhasil diperbarui.');
+    }
 }

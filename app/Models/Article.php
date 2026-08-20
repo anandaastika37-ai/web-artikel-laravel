@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Article extends Model
 {
@@ -19,10 +21,18 @@ class Article extends Model
     'slug',
     'img',
     'created_at',
-];
+    ];
 
 
     public function user(){
         return $this->belongsTo(User::class);
+    }
+
+    public function likes(){
+        return $this->hasMany(ArticleLike::class);
+    }
+
+    public function saves(){
+        return $this->hasMany(ArticleSave::class);
     }
 }

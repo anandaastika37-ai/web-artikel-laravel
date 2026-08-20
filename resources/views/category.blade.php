@@ -9,7 +9,8 @@
                 <p class="font-Roboto text-xs font-semibold uppercase tracking-wide text-blue-600">Category</p>
                 <h1 class="mt-1 font-Open-Sans text-2xl font-bold text-slate-900 md:text-3xl">
                     {{ $category ?? 'All Categories' }}</h1>
-                <p class="mt-1 text-sm text-slate-500">{{ count($articles) }} article{{ count($articles) === 1 ? '' : 's' }} found</p>
+                <p class="mt-1 text-sm text-slate-500">{{ count($articles) }}
+                    article{{ count($articles) === 1 ? '' : 's' }} found</p>
             </div>
             <form method="GET" class="flex items-center gap-2">
                 <label for="sort" class="font-Open-Sans text-sm font-medium text-slate-600">Sort by</label>
@@ -36,7 +37,8 @@
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($articles as $article)
                     <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
-                        @click="location.href = '{{route('article.detail', $article->slug) }}'" @keydown.enter="location.href = '{{route('article.detail', $article->slug) }}}}'"
+                        @click="location.href = '{{ route('article.detail', $article->slug) }}'"
+                        @keydown.enter="location.href = '{{ route('article.detail', $article->slug) }}}}'"
                         role="link" tabindex="0"
                         class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                         <div class="relative">
@@ -58,19 +60,38 @@
                             <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
                                 <span
                                     class="text-xs text-slate-400">{{ $article['created_at']->translatedFormat('d F Y') }}</span>
-                                <div class="flex items-center gap-3">
-                                    <button type="button" @click.stop="liked = !liked; likeCount += liked ? 1 : -1"
-                                        :class="liked ? 'text-pink-600' : 'text-slate-500'"
-                                        class="flex items-center gap-1 text-sm transition-colors hover:text-pink-600">
-                                        <i :class="liked ? 'fa-solid' : 'fa-regular'" class="fa-heart"></i>
-                                        <span x-text="likeCount" class="font-Roboto text-xs"></span>
-                                    </button>
-                                    <button type="button" @click.stop="saved = !saved; saveCount += saved ? 1 : -1"
-                                        :class="saved ? 'text-amber-600' : 'text-slate-500'"
-                                        class="flex items-center gap-1 text-sm transition-colors hover:text-amber-600">
-                                        <i :class="saved ? 'fa-solid' : 'fa-regular'" class="fa-bookmark"></i>
-                                        <span x-text="saveCount" class="font-Roboto text-xs"></span>
-                                    </button>
+                                <div class="flex items-center gap-3" x-data="{
+                                    liked: {{ auth()->check() &&$article->likes()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
+                                    likeCount: {{ $article->likes()->count() }},
+
+                                    saved: {{ auth()->check() &&$article->saves()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
+                                    saveCount: {{ $article->saves()->count() }}
+                                }">
+                                    {{-- LIKE --}}
+                                    <form action="{{ route('articles.like', $article) }}" method="POST">
+                                        @csrf
+
+                                        <button type="submit" @click.stop
+                                            :class="liked ? 'text-pink-600' : 'text-slate-500'"
+                                            class="flex items-center gap-1 text-sm transition-colors hover:text-pink-600">
+                                            <i :class="liked ? 'fa-solid' : 'fa-regular'" class="fa-heart"></i>
+
+                                            <span x-text="likeCount" class="font-Roboto text-xs"></span>
+                                        </button>
+                                    </form>
+
+                                    {{-- SAVE --}}
+                                    <form action="{{ route('articles.save', $article) }}" method="POST">
+                                        @csrf
+
+                                        <button type="submit" @click.stop
+                                            :class="saved ? 'text-amber-600' : 'text-slate-500'"
+                                            class="flex items-center gap-1 text-sm transition-colors hover:text-amber-600">
+                                            <i :class="saved ? 'fa-solid' : 'fa-regular'" class="fa-bookmark"></i>
+
+                                            <span x-text="saveCount" class="font-Roboto text-xs"></span>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </div>

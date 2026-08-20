@@ -10,7 +10,7 @@ class ShowArticle extends Controller
     public function index()
     {
         $articles = Article::with('user')
-            ->where('status', 'published')
+            ->where('status', 'public')
             ->latest()
             ->get();
 
