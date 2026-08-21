@@ -32,5 +32,9 @@ class ShowArticle extends Controller
 
         return view('detail', compact('article', 'related'));
     }
+
+    public function trendingArticle(){
+
+    }
 }
 

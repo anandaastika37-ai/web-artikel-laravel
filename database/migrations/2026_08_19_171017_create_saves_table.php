@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('article_saves', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('article_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('article_id')
+                ->constrained('article')
+                ->cascadeOnDelete();
             $table->timestamps();
-            $table->unique(['user_id' , 'article_id']);
+            $table->unique(['user_id', 'article_id']);
         });
     }
 

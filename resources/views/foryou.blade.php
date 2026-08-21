@@ -1,6 +1,6 @@
 <x-Layout>
     <div class="mx-auto w-full max-w-[2000px] px-4 pb-10 pt-24 md:px-8">
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_1.5fr]">
 
             <!-- LEFT SIDE -->
             <div class="left-side min-w-0">
@@ -114,62 +114,129 @@
                 <!-- Article grid -->
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     @forelse ($articles as $article)
-                        <div x-data="{ liked: false, likeCount: 3, saved: false, saveCount: 10 }"
+                        <div x-data="{}"
                             @click="location.href = '{{ route('article.detail', $article->slug) }}'"
                             @keydown.enter="location.href = '{{ route('article.detail', $article->slug) }}'"
                             role="link" tabindex="0"
-                            class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
-                            <div class="relative">
-                                <img src="{{ $article->img }}" alt="{{ $article->title }}"
-                                    class="h-64 w-full object-cover">
-                                <span
-                                    class="absolute left-3 top-3 rounded-md bg-blue-700 px-3 py-1 font-Roboto text-xs font-bold text-white">{{ $article->category }}</span>
-                            </div>
-                            <div class="p-4">
-                                <h3
-                                    class="line-clamp-2 font-Open-Sans text-lg font-bold text-slate-900 group-hover:text-blue-700">
-                                    {{ $article->title }}</h3>
-                                <a href="/autor" @click.stop
-                                    class="mt-1.5 inline-flex items-center gap-1 font-Open-Sans text-sm font-semibold text-slate-600 hover:text-blue-700">
-                                    <i class="fa-solid fa-feather-pointed text-xs"></i> {{ $article->user?->username }}
-                                </a>
-                                <p class="mt-2 line-clamp-2 text-sm text-slate-500">
-                                    {{ Str::limit($article->body, 150) }}</p>
-                                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                            class="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200/70 bg-white outline-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-100 hover:shadow-2xl hover:shadow-blue-950/10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+
+                            <img src="{{ $article->img }}" alt="{{ $article['title'] }}"
+                                class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+
+                            <div class="p-5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-block h-3 w-1 rounded-full bg-blue-600"></span>
                                     <span
-                                        class="text-xs text-slate-400">{{ $article->created_at->translatedFormat('d F Y') }}</span>
-                                    <div class="flex items-center gap-3" x-data="{
-                                        liked: {{ auth()->check() &&$article->likes()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
-                                        likeCount: {{ $article->likes()->count() }},
+                                        class="font-roboto text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700">
+                                        {{ $article['category'] }}
+                                    </span>
+                                </div>
 
-                                        saved: {{ auth()->check() &&$article->saves()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
-                                        saveCount: {{ $article->saves()->count() }}
-                                    }">
-                                        {{-- LIKE --}}
-                                        <form action="{{ route('articles.like', $article) }}" method="POST">
-                                            @csrf
+                                <h3
+                                    class="mt-2.5 line-clamp-2 font-open-sans text-lg font-bold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
+                                    {{ $article['title'] }}
+                                </h3>
 
-                                            <button type="submit" @click.stop
-                                                :class="liked ? 'text-pink-600' : 'text-slate-500'"
-                                                class="flex items-center gap-1 text-sm transition-colors hover:text-pink-600">
-                                                <i :class="liked ? 'fa-solid' : 'fa-regular'" class="fa-heart"></i>
+                                <div class="mt-2.5 flex items-center gap-2">
+                                    <a href="/autor" @click.stop
+                                        class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">
+                                        {{ strtoupper(substr($article->user->username, 0, 1)) }}
+                                    </a>
+                                    <a href="/autor" @click.stop
+                                        class="font-open-sans text-sm font-semibold text-slate-600 hover:text-blue-700">
+                                        {{ $article->user->username }}
+                                    </a>
+                                    <span class="text-slate-300">&middot;</span>
+                                    <span class="font-roboto text-xs text-slate-400">
+                                        {{ max(1, (int) ceil(str_word_count(strip_tags($article['body'])) / 200)) }}
+                                        menit baca
+                                    </span>
+                                </div>
 
-                                                <span x-text="likeCount" class="font-Roboto text-xs"></span>
+                                <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                                    {{ Str::limit($article['body'], 150) }}
+                                </p>
+
+                                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
+                                    <span
+                                        class="font-roboto text-xs text-slate-400">{{ $article['created_at']->translatedFormat('d F Y') }}</span>
+
+                                    <div class="flex items-center gap-2">
+                                        <div x-data="{
+                                            liked: {{ auth()->check() &&$article->likes()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
+                                            likeCount: {{ $article->likes()->count() }},
+
+                                            async toggleLike() {
+                                                @if (!auth()->check()) window.location.href = '{{ route('login') }}'; return; @endif
+
+                                                try {
+                                                    const response = await fetch('{{ route('articles.like', $article) }}', {
+                                                        method: 'POST',
+                                                        headers: {
+                                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                                            'Accept': 'application/json',
+                                                            'Content-Type': 'application/json',
+                                                        }
+                                                    });
+
+                                                    const data = await response.json();
+
+                                                    if (data.success) {
+                                                        this.liked = data.liked;
+                                                        this.likeCount = data.likes_count;
+                                                    }
+                                                } catch (error) {
+                                                    console.error('Like error:', error);
+                                                }
+                                            }
+                                        }">
+                                            <button type="button" @click.stop="toggleLike()"
+                                                :class="liked ? 'bg-rose-50 text-rose-600' :
+                                                    'bg-slate-100 text-slate-500 hover:bg-rose-50 hover:text-rose-600'"
+                                                class="flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors">
+                                                <i :class="liked ? 'fa-solid' : 'fa-regular'"
+                                                    class="fa-heart text-base"></i>
+                                                <span x-text="likeCount" class="font-roboto text-xs"></span>
                                             </button>
-                                        </form>
+                                        </div>
 
-                                        {{-- SAVE --}}
-                                        <form action="{{ route('articles.save', $article) }}" method="POST">
-                                            @csrf
+                                        <div x-data="{
+                                            saved: {{ auth()->check() &&$article->saves()->where('user_id', auth()->id())->exists()? 'true': 'false' }},
+                                            saveCount: {{ $article->saves()->count() }},
 
-                                            <button type="submit" @click.stop
-                                                :class="saved ? 'text-amber-600' : 'text-slate-500'"
-                                                class="flex items-center gap-1 text-sm transition-colors hover:text-amber-600">
-                                                <i :class="saved ? 'fa-solid' : 'fa-regular'" class="fa-bookmark"></i>
+                                            async toggleSave() {
+                                                @if (!auth()->check()) window.location.href = '{{ route('login') }}'; return; @endif
 
-                                                <span x-text="saveCount" class="font-Roboto text-xs"></span>
+                                                try {
+                                                    const response = await fetch('{{ route('articles.save', $article) }}', {
+                                                        method: 'POST',
+                                                        headers: {
+                                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                                            'Accept': 'application/json',
+                                                            'Content-Type': 'application/json',
+                                                        }
+                                                    });
+
+                                                    const data = await response.json();
+
+                                                    if (data.success) {
+                                                        this.saved = data.saved;
+                                                        this.saveCount = data.save_count;
+                                                    }
+                                                } catch (error) {
+                                                    console.error('Save error:', error);
+                                                }
+                                            }
+                                        }">
+                                            <button type="button" @click.stop="toggleSave()"
+                                                :class="saved ? 'bg-amber-50 text-amber-700' :
+                                                    'bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-700'"
+                                                class="flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors">
+                                                <i :class="saved ? 'fa-solid' : 'fa-regular'"
+                                                    class="fa-bookmark text-base"></i>
+                                                <span x-text="saveCount" class="font-roboto text-xs"></span>
                                             </button>
-                                        </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -202,25 +269,41 @@
                                 <a href="{{ route('article.detail', $article->slug) }}"
                                     class="w-[70%] shrink-0 snap-start sm:w-[45%]">
                                     <div
-                                        class="overflow-hidden rounded-xl border border-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow">
-                                        <div class="relative">
-                                            <img src="{{ $article->img }}" alt="{{ $article->title }}"
-                                                class="h-32 w-full object-cover">
-                                            <span
-                                                class="absolute left-2 top-2 rounded-md bg-blue-700 px-2 py-0.5 font-Roboto text-[11px] font-bold text-white">{{ $article->category }}</span>
-                                        </div>
+                                        class="group overflow-hidden rounded-xl border border-slate-200/70 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                                        <img src="{{ $article->img }}" alt="{{ $article->title }}"
+                                            class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+
                                         <div class="p-3">
-                                            <h3 class="line-clamp-2 font-Open-Sans text-sm font-bold text-slate-900">
-                                                {{ Str::limit($article->title, 30) }}</h3>
-                                            <span
-                                                class="mt-1 flex items-center gap-1 font-Open-Sans text-xs font-semibold text-slate-500">
-                                                <i
-                                                    class="fa-solid fa-feather-pointed"></i>{{ $article->user?->username }}
+                                            <div class="flex items-center gap-1">
+                                                <span class="inline-block h-2.5 w-0.5 rounded-full bg-blue-600"></span>
+                                                <span
+                                                    class="font-roboto text-[10px] font-bold uppercase tracking-[0.12em] text-blue-700">
+                                                    {{ $article->category }}
+                                                </span>
+                                            </div>
+
+                                            <h3
+                                                class="mt-1.5 line-clamp-2 font-open-sans text-sm font-bold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
+                                                {{ Str::limit($article->title, 30) }}
+                                            </h3>
+
+                                            <div class="mt-1.5 flex items-center gap-1.5">
+                                                <span
+                                                    class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[9px] font-bold text-blue-700">
+                                                    {{ strtoupper(substr($article->user?->username ?? '?', 0, 1)) }}
+                                                </span>
+                                                <span class="font-open-sans text-xs font-semibold text-slate-500">
+                                                    {{ $article->user?->username }}
+                                                </span>
+                                            </div>
+
+                                            <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                                                {{ Str::limit($article->body, 50) }}
+                                            </p>
+
+                                            <span class="mt-1.5 block font-roboto text-[11px] text-slate-400">
+                                                {{ $article->created_at->translatedFormat('d F Y') }}
                                             </span>
-                                            <p class="mt-1 line-clamp-2 text-xs text-slate-500">
-                                                {{ Str::limit($article->body, 50) }}</p>
-                                            <span
-                                                class="mt-1 block text-[11px] text-slate-400">{{ $article->created_at->translatedFormat('d F Y') }}</span>
                                         </div>
                                     </div>
                                 </a>
@@ -242,16 +325,20 @@
                             @forelse ($articles as $article)
                                 <a href="{{ route('article.detail', $article->slug) }}" class="block">
                                     <div
-                                        class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2 transition-all duration-300 hover:translate-x-1 hover:shadow">
+                                        class="group flex items-center gap-3 rounded-lg border border-slate-200/70 bg-white p-2 transition-all duration-300 ease-out hover:translate-x-1 hover:border-blue-100 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-x-0">
                                         <img src="{{ $article->img }}" alt="{{ $article->title }}"
                                             class="h-16 w-16 shrink-0 rounded-lg object-cover">
                                         <div class="min-w-0">
                                             <h3
-                                                class="truncate font-Open-Sans text-sm font-semibold text-slate-800 hover:text-blue-700">
-                                                {{ $article->title }}</h3>
+                                                class="truncate font-open-sans text-sm font-semibold text-slate-800 transition-colors group-hover:text-blue-700">
+                                                {{ $article->title }}
+                                            </h3>
                                             <p class="truncate text-xs text-slate-500">{{ $article->user?->username }}
                                             </p>
-                                            <p class="text-xs font-medium text-blue-600">{{ $article->category }}</p>
+                                            <p
+                                                class="mt-0.5 font-roboto text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                                                {{ $article->category }}
+                                            </p>
                                         </div>
                                     </div>
                                 </a>

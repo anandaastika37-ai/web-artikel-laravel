@@ -27,7 +27,7 @@
             <x-NavbarLink href="/" :active="request()->is('/')">Home</x-NavbarLink>
             <x-NavbarLink href="/foryou" :active="request()->is('foryou')">For You</x-NavbarLink>
             <x-NavbarLink href="/category" :active="request()->is('category')">Category</x-NavbarLink>
-            <x-NavbarLink href="/dashboard" :active="request()->is('dashboard')">Dashboard</x-NavbarLink>
+            <x-NavbarLink href="{{ route('dashboard.index') }}" :active="request()->routeIs('dashboard.*')">Dashboard</x-NavbarLink>
         </ul>
 
         <!-- Actions -->
@@ -109,7 +109,7 @@
                 </span>
                 Category
             </x-NavbarLink>
-            <x-NavbarLink href="/dashboard" :active="request()->is('dashboard')">
+            <x-NavbarLink href="{{ route('dashboard.index') }}" :active="request()->routeIs('dashboard.*')">
                 <span class="flex h-7 w-7 items-center justify-center rounded-md bg-white/10">
                     <i class="fa-solid fa-suitcase text-xs"></i>
                 </span>

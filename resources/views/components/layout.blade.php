@@ -12,7 +12,11 @@
 </head>
 <body x-data class="bg-gray-100">
     <x-Navbar></x-Navbar>
-    <main>{{$slot}}</main>
+    <main>
+        {{$slot}}
+
+
+    </main>
     <x-Footer></x-Footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
-<x-dashboard>
+<x-Dashboard-Layout>
 
-    <div x-show="$store.nav.tab === 'profile'" x-data="{
+    <div x-data="{
                         name: 'Dimas Prasetyo',
                         email: 'dimas.prasetyo@email.com',
                         bio: 'Penulis konten teknologi & tutorial pemrograman. Suka ngoprek framework baru dan berbagi lewat tulisan.',
@@ -227,4 +227,4 @@
                             </div>
                         </div>
                     </div>
-</x-dashboard>
+</x-Dashboard-Layout>
