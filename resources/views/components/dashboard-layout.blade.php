@@ -21,12 +21,15 @@
             </div>
             <h3 class="font-open-sans font-bold text-lg text-slate-900">Hapus artikel ini?</h3>
             <p class="text-sm text-slate-500 mt-1.5">Tindakan ini tidak bisa dibatalkan. Artikel
-                <span id="modalArticleTitle" class="font-semibold text-slate-900">ini</span> akan dihapus secara permanen.</p>
+                <span id="modalArticleTitle" class="font-semibold text-slate-900">ini</span> akan dihapus secara
+                permanen.
+            </p>
             <div class="flex gap-3 mt-6">
                 <button id="cancelDelete"
                     class="flex-1 h-11 rounded-lg border border-slate-200 font-open-sans text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</button>
                 <button id="confirmDelete"
-                    class="flex-1 h-11 rounded-lg bg-red-600 hover:bg-red-700 text-white font-open-sans text-sm font-semibold transition">Ya, Hapus</button>
+                    class="flex-1 h-11 rounded-lg bg-red-600 hover:bg-red-700 text-white font-open-sans text-sm font-semibold transition disabled:opacity-60 disabled:cursor-not-allowed">Ya,
+                    Hapus</button>
             </div>
         </div>
     </div>

@@ -7,7 +7,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center gap-3 p-5 border-b border-slate-100">
                 <div>
                     <h2 class="font-open-sans font-bold text-slate-900">Artikel Saya</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Menampilkan 8 dari 248 artikel milik Anda</p>
+                    <p class="text-xs text-slate-500 mt-0.5"> Menampilkan {{ $articles->count() }} artikel milik Anda</p>
                 </div>
                 <div class="flex flex-1 flex-col sm:flex-row gap-2.5 lg:justify-end">
                     <div class="relative flex-1 max-w-xs">
@@ -60,7 +60,7 @@
                                 </div>
                             @endif
                             <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 font-roboto text-[11px] font-semibold text-blue-700 shadow-sm backdrop-blur">
-                                {{ $article->category->name ?? 'Umum' }}
+                                {{ $article->category?? 'Umum' }}
                             </span>
                             <input type="checkbox" class="row-check absolute right-3.5 top-3.5 h-4 w-4 rounded accent-blue-600 shadow">
                         </div>
@@ -120,7 +120,7 @@
                                 @endif
                             </form>
 
-                            <a href="{{ route('admin.articles.edit', $article) }}"
+                            <a href="{{ route('dashboard.myarticle.edit', $article) }}"
                                 class="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border border-blue-200 bg-blue-100 py-3 text-xs font-semibold font-open-sans text-blue-800 transition-colors hover:bg-blue-200 hover:text-blue-600"
                                 title="Edit" aria-label="Edit artikel">
                                 <i class="fa-solid fa-pen text-sm"></i>

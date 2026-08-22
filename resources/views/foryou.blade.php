@@ -265,7 +265,7 @@
                     <div class="trending-article rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Trending Article</h2>
                         <div class="container-card-trending mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
-                            @forelse ($articles as $article)
+                            @forelse ($trendingArticles as $article)
                                 <a href="{{ route('article.detail', $article->slug) }}"
                                     class="w-[70%] shrink-0 snap-start sm:w-[45%]">
                                     <div
@@ -322,7 +322,7 @@
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Recommended</h2>
                         <div
                             class="container-list-trending mt-3 flex max-h-[420px] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-2">
-                            @forelse ($articles as $article)
+                            @forelse ($recommendedArticles as $article)
                                 <a href="{{ route('article.detail', $article->slug) }}" class="block">
                                     <div
                                         class="group flex items-center gap-3 rounded-lg border border-slate-200/70 bg-white p-2 transition-all duration-300 ease-out hover:translate-x-1 hover:border-blue-100 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-x-0">

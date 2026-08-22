@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ArticleSaveController;
 use App\Http\Controllers\ArtikelLikeController;
 use App\Http\Controllers\AuthController;
@@ -13,9 +12,10 @@ use App\Http\Controllers\ShowArticle;
 use Illuminate\Support\Facades\Route;
 
 // Public
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/', [ShowArticle::class, 'home']);
+
+Route::get('/trending', [ShowArticle::class, 'trendingArticle'])
+    ->name('article.trending');
 
 Route::get('/autor', function () {
     return view('autor');
@@ -25,6 +25,8 @@ Route::get('/foryou', [ShowArticle::class, 'index']);
 
 Route::get('/category', [CategoryArticle::class, 'index'])
     ->name('category.index');
+
+Route::get('/search', [ShowArticle::class, 'search'])->name('search');
 
 Route::get('/category/{category}', [CategoryArticle::class, 'category'])
     ->name('category.show');
@@ -74,18 +76,20 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
     Route::get('/', [DashboardController::class, 'index'])->name('index');
 
     // GET /dashboard/profile, PUT untuk update
+    // GET /dashboard/profile, POST untuk update
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     // Artikel milik user: /dashboard/my-article, /create, /edit, dst
-    Route::get('/my-article', [ArticleController::class, 'myArticle'])->name('myarticle');
-    Route::get('/write', [ArticleController::class, 'create'])->name('write');
-    Route::post('/write', [ArticleController::class, 'store'])->name('write.store');
-    Route::get('/my-article/{article}/edit', [ArticleController::class, 'edit'])->name('myarticle.edit');
-    Route::put('/my-article/{article}', [ArticleController::class, 'update'])->name('myarticle.update');
-    Route::delete('/my-article/{article}', [ArticleController::class, 'destroy'])->name('myarticle.destroy');
+    Route::get('/my-article', [ShowArticle::class, 'myArticle'])->name('myarticle');
+    Route::get('/write', [DataArticleController::class, 'create'])->name('write');
+    Route::post('/write', [DataArticleController::class, 'store'])->name('write.store');
+    Route::get('/my-article/{article}/edit', [DataArticleController::class, 'edit'])->name('myarticle.edit');
+    Route::put('/my-article/{article}', [DataArticleController::class, 'update'])->name('myarticle.update');
+    Route::delete('/my-article/{article}', [DataArticleController::class, 'destroy'])->name('myarticle.destroy');
 
-    // GET /dashboard/read-later
     Route::get('/read-later', [ReadLaterController::class, 'index'])->name('readlater');
+    Route::delete('/read-later/{article}', [ReadLaterController::class, 'destroy'])->name('readlater.destroy');
+
 
 });

@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class CategoryArticle extends Controller
 {
     public function index(Request $request){
-        $query = Article::query();
+        $query = Article::where('status', 'public');
 
         $this->applySort($query , $request);
 
@@ -17,7 +17,8 @@ class CategoryArticle extends Controller
     }
 
     public function category($category , Request $request){
-        $query = Article::whereRaw('LOWER(category) = ?' , [strtolower($category)]);
+        $query = Article::where('status', 'public')
+            ->whereRaw('LOWER(category) = ?' , [strtolower($category)]);
         $this->applySort($query , $request);
         $articles = $query->get();
         return view('category' , [
@@ -29,7 +30,6 @@ class CategoryArticle extends Controller
     public function applySort($query , Request $request){
         match ($request->input('sort' , 'newest')) {
              'oldest' => $query->oldest() ,
-             'popular' => $query->latest(),
              default => $query->latest(),
         };
     }

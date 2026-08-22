@@ -11,14 +11,86 @@
         </a>
 
         <!-- Search -->
-        <div class="min-w-0 flex-1 max-w-[150px] sm:max-w-[200px] md:max-w-xs">
+        <div class="relative min-w-0 flex-1 max-w-[150px] sm:max-w-[200px] md:max-w-xs" x-data="{
+            query: '',
+            results: [],
+            loading: false,
+            open: false,
+            highlighted: -1,
+            async search() {
+                if (this.query.trim().length < 2) {
+                    this.results = [];
+                    this.open = false;
+                    return;
+                }
+                this.loading = true;
+                try {
+                    const response = await fetch('{{ route('search') }}?q=' + encodeURIComponent(this.query));
+                    this.results = await response.json();
+                    this.open = true;
+                    this.highlighted = -1;
+                } catch (error) {
+                    console.error('Search error:', error);
+                } finally {
+                    this.loading = false;
+                }
+            },
+            goTo(slug) {
+                this.open = false;
+                window.location.href = '/detail/' + slug;
+            },
+            highlightNext() {
+                if (this.results.length) this.highlighted = (this.highlighted + 1) % this.results.length;
+            },
+            highlightPrev() {
+                if (this.results.length) this.highlighted = (this.highlighted - 1 + this.results.length) % this.results.length;
+            },
+            selectHighlighted() {
+                if (this.highlighted >= 0 && this.results[this.highlighted]) {
+                    this.goTo(this.results[this.highlighted].slug);
+                }
+            }
+        }"
+            @click.outside="open = false">
+
             <div class="relative">
-                <input type="text" placeholder="Search articles…"
+                <input type="text" placeholder="Search articles…" x-model="query" autocomplete="off"
+                    @input.debounce.400ms="search()" @keydown.down.prevent="highlightNext()"
+                    @keydown.up.prevent="highlightPrev()" @keydown.enter.prevent="selectHighlighted()"
+                    @keydown.escape="open = false" @focus="if (results.length) open = true"
                     class="w-full rounded-lg border border-white/15 bg-white/10 py-2 pl-3.5 pr-9 text-sm text-white backdrop-blur-sm transition-colors placeholder:text-blue-100/60 focus:border-white/30 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/20">
-                <button type="submit"
+                <button type="button" @click="search()"
                     class="absolute inset-y-0 right-0 flex items-center pr-3 text-blue-100/70 hover:text-white">
-                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <i class="fa-solid"
+                        :class="loading ? 'fa-spinner fa-spin text-sm' : 'fa-magnifying-glass text-sm'"></i>
                 </button>
+            </div>
+
+            <!-- Dropdown hasil, dibatasi (hanya top 6 dari server, tanpa halaman "lihat semua") -->
+            <div x-show="open && query.trim().length >= 2" x-transition.origin.top
+                class="absolute left-0 z-50 mt-2 w-[min(88vw,22rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+                style="display: none;">
+
+                <template x-if="!loading && results.length === 0">
+                    <p class="px-4 py-6 text-center text-sm text-slate-400">
+                        Tidak ada hasil untuk "<span x-text="query"></span>"
+                    </p>
+                </template>
+
+                <ul class="max-h-80 overflow-y-auto py-1.5">
+                    <template x-for="(result, index) in results" :key="result.slug">
+                        <li @click="goTo(result.slug)" @mouseenter="highlighted = index"
+                            :class="highlighted === index ? 'bg-blue-50' : ''"
+                            class="flex cursor-pointer items-center gap-3 px-3 py-2.5 transition-colors">
+                            <img :src="result.img" class="h-10 w-10 shrink-0 rounded-lg object-cover">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-semibold text-slate-800" x-text="result.title"></p>
+                                <p class="text-[11px] font-bold uppercase tracking-wide text-blue-700"
+                                    x-text="result.category"></p>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
             </div>
         </div>
 
@@ -47,26 +119,24 @@
 
             {{-- Auth: tampilkan profile + username --}}
             @auth
-                <div x-data="{ open: false }" @click.outside="open = false" class="relative">
+                <div x-data="{ open: false }" @click.outside="open = false" class="relative flex shrink-0 items-center">
                     <button type="button" @click="open = !open"
-                        class="flex items-center gap-2 rounded-lg border border-white/25 px-2.5 py-2 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/10 sm:px-3.5">
-                        <span
-                            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold uppercase">
-                            {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
-                        </span>
-                        <span class="hidden sm:inline">{{ auth()->user()->username }}</span>
+                        class="flex h-full items-center gap-2 rounded-lg border border-white/45 px-2.5 py-2 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/10 sm:px-3.5">
+                        <img src="{{ auth()->user()->avatar }}" alt="{{ auth()->user()->username }}"
+                            class="h-6 w-6 shrink-0 rounded-full object-cover border-1 border-white">
+                        <span class="hidden truncate sm:inline">{{ auth()->user()->username }}</span>
                         <i class="fa-solid fa-chevron-down hidden text-[10px] transition-transform sm:inline"
                             :class="open && 'rotate-180'"></i>
                     </button>
 
                     <div x-show="open" x-transition.origin.top.right
-                        class="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+                        class="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
                         style="display: none;">
                         <p class="truncate px-3 py-2 text-xs text-slate-400">Masuk sebagai</p>
                         <p class="mb-1 truncate px-3 text-sm font-semibold text-slate-800">{{ auth()->user()->username }}
                         </p>
                         <hr class="my-1 border-slate-100">
-                        <a href="/dashboard"
+                        <a href="{{ route('dashboard.profile') }}"
                             class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
                             <i class="fa-regular fa-user w-4 text-xs text-slate-400"></i> Profil Saya
                         </a>

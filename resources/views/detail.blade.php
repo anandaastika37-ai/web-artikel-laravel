@@ -1,12 +1,18 @@
 <x-Layout>
 
+    @php
+        $plainBody = trim(strip_tags($article->body));
+        $wordCount = $plainBody === '' ? 0 : count(preg_split('/\s+/', $plainBody));
+        $readingTime = max(1, (int) ceil($wordCount / 200));
+    @endphp
+
     <div class="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-24 md:px-8">
 
         <!-- Breadcrumb -->
         <nav class="mb-6 flex items-center gap-2 font-Roboto text-xs text-slate-500">
             <a href="/" class="hover:text-blue-700">Home</a>
             <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
-            <a href="/" class="hover:text-blue-700">{{ $article->category }}</a>
+            <a href="{{ route('category.show', $article->category) }}" class="hover:text-blue-700">{{ $article->category }}</a>
             <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
             <span class="truncate text-slate-400">{{ Str::limit($article->title, 40) }}</span>
         </nav>
@@ -25,12 +31,12 @@
                     <span class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-700">
                         <i class="fa-solid fa-feather-pointed text-xs"></i>
                     </span>
-                    {{ $article->autor }}
+                    {{ $article->user->username }}
                 </a>
                 <span class="text-slate-300">•</span>
                 <span>{{ $article->created_at->translatedFormat('d F Y') }}</span>
                 <span class="text-slate-300">•</span>
-                {{-- <span>{{ $readingTime }} min read</span> --}}
+                <span>{{ $readingTime }} min read</span>
             </div>
         </div>
 
@@ -44,21 +50,58 @@
         <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
 
             <!-- Article body -->
-            <div x-data="{ liked: false, likeCount: 24, saved: false, saveCount: 12 }" class="min-w-0">
+            <div
+                x-data="{
+                    liked: {{ ($article->is_liked ?? false) ? 'true' : 'false' }},
+                    likeCount: {{ $article->likes_count ?? 0 }},
+                    saved: {{ ($article->is_saved ?? false) ? 'true' : 'false' }},
+                    saveCount: {{ $article->saves_count ?? 0 }},
+                    csrfToken: document.querySelector('meta[name=csrf-token]')?.getAttribute('content'),
+                    async toggleLike() {
+                        this.liked = !this.liked;
+                        this.likeCount += this.liked ? 1 : -1;
+                        try {
+                            const res = await fetch('{{ route('articles.like', $article) }}', {
+                                method: 'POST',
+                                headers: { 'X-CSRF-TOKEN': this.csrfToken, 'Accept': 'application/json' },
+                            });
+                            if (!res.ok) throw new Error('request failed');
+                        } catch (e) {
+                            this.liked = !this.liked;
+                            this.likeCount += this.liked ? 1 : -1;
+                        }
+                    },
+                    async toggleSave() {
+                        this.saved = !this.saved;
+                        this.saveCount += this.saved ? 1 : -1;
+                        try {
+                            const res = await fetch('{{ route('articles.save', $article) }}', {
+                                method: 'POST',
+                                headers: { 'X-CSRF-TOKEN': this.csrfToken, 'Accept': 'application/json' },
+                            });
+                            if (!res.ok) throw new Error('request failed');
+                        } catch (e) {
+                            this.saved = !this.saved;
+                            this.saveCount += this.saved ? 1 : -1;
+                        }
+                    }
+                }"
+                class="min-w-0"
+            >
                 <article
                     class="font-Roboto text-base leading-8 text-slate-600 [&>blockquote]:mt-6 [&>blockquote]:border-l-4 [&>blockquote]:border-blue-200 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-slate-500 [&>h2]:mt-8 [&>h2]:font-Open-Sans [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-slate-900 [&>p]:mt-4 [&>ul]:mt-4 [&>ul]:list-disc [&>ul]:pl-5">
-                    {!! $article->body !!}
+                    {!! nl2br(e($article->body)) !!}
                 </article>
                 <!-- Reaction bar -->
                 <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-4">
                     <div class="flex items-center gap-3">
-                        <button type="button" @click="liked = !liked; likeCount += liked ? 1 : -1"
+                        <button type="button" @click="toggleLike()"
                             :class="liked ? 'border-pink-200 bg-pink-50 text-pink-600' : 'border-slate-200 text-slate-600 hover:border-pink-200 hover:text-pink-600'"
                             class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors">
                             <i :class="liked ? 'fa-solid' : 'fa-regular'" class="fa-heart"></i>
                             <span x-text="likeCount" class="font-Roboto"></span>
                         </button>
-                        <button type="button" @click="saved = !saved; saveCount += saved ? 1 : -1"
+                        <button type="button" @click="toggleSave()"
                             :class="saved ? 'border-amber-200 bg-amber-50 text-amber-600' : 'border-slate-200 text-slate-600 hover:border-amber-200 hover:text-amber-600'"
                             class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors">
                             <i :class="saved ? 'fa-solid' : 'fa-regular'" class="fa-bookmark"></i>
@@ -86,7 +129,7 @@
                         <i class="fa-solid fa-feather-pointed"></i>
                     </span>
                     <div class="min-w-0">
-                        <p class="font-Open-Sans text-base font-bold text-slate-900">{{ $article->autor }}</p>
+                        <p class="font-Open-Sans text-base font-bold text-slate-900">{{ $article->user->username }}</p>
                         {{-- <p class="mt-0.5 text-sm text-slate-500">{{ $article->autor_bio }}</p> --}}
                     </div>
                     <a href="/autor"
@@ -104,7 +147,7 @@
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Related Articles</h2>
                         <div class="mt-3 flex flex-col gap-2 rounded-xl bg-slate-50 p-2">
                             @foreach ($related as $item)
-                                <a href="/detail" class="block">
+                                <a href="{{ route('article.detail', $item->slug) }}" class="block">
                                     <div
                                         class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2 transition-all duration-300 hover:translate-x-1 hover:shadow">
                                         <img src="{{ $item->img }}" alt="{{ $item->title }}"
@@ -113,7 +156,7 @@
                                             <h3
                                                 class="truncate font-Open-Sans text-sm font-semibold text-slate-800 hover:text-blue-700">
                                                 {{ $item->title }}</h3>
-                                            <p class="truncate text-xs text-slate-500">{{ $item->autor }}</p>
+                                            <p class="truncate text-xs text-slate-500">{{ $item->user->username }}</p>
                                             <p class="text-xs font-medium text-blue-600">{{ $item->category }}</p>
                                         </div>
                                     </div>

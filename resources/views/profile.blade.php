@@ -1,51 +1,96 @@
 <x-Dashboard-Layout>
 
     <div x-data="{
-                        name: 'Dimas Prasetyo',
-                        email: 'dimas.prasetyo@email.com',
-                        bio: 'Penulis konten teknologi & tutorial pemrograman. Suka ngoprek framework baru dan berbagi lewat tulisan.',
-                        website: 'https://dimasprasetyo.dev',
-                        avatarPreview: null,
+                        name: @js($user->fullname),
+                        username: @js($user->username),
+                        email: @js($user->email),
+                        bio: @js($user->bio ?? ''),
+                        website: @js($user->website ?? ''),
+                        avatarUrl: @js($user->avatar_url),
                         editMode: false,
                         saving: false,
                         savedToast: false,
+                        errors: {},
                         draft: {},
                         avatarSrc() {
-                            return this.editMode ? this.draft.avatarPreview : this.avatarPreview
+                            return this.editMode ? (this.draft.avatarPreview || this.avatarUrl) : this.avatarUrl
                         },
                         startEdit() {
+                            this.errors = {}
                             this.draft = {
                                 name: this.name,
+                                username: this.username,
                                 email: this.email,
                                 bio: this.bio,
                                 website: this.website,
-                                avatarPreview: this.avatarPreview
+                                avatarPreview: null,
+                                avatarFile: null,
                             }
                             this.editMode = true
                         },
                         cancelEdit() {
                             this.editMode = false
+                            this.errors = {}
                         },
                         onAvatarChange(e) {
                             const file = e.target.files[0]
                             if (!file) return
+                            this.draft.avatarFile = file
                             const reader = new FileReader()
                             reader.onload = () => { this.draft.avatarPreview = reader.result }
                             reader.readAsDataURL(file)
                         },
-                        saveProfile() {
+                        fieldError(field) {
+                            return this.errors[field] ? this.errors[field][0] : null
+                        },
+                        async saveProfile() {
                             this.saving = true
-                            setTimeout(() => {
-                                this.name = this.draft.name
-                                this.email = this.draft.email
-                                this.bio = this.draft.bio
-                                this.website = this.draft.website
-                                this.avatarPreview = this.draft.avatarPreview
+                            this.errors = {}
+
+                            const formData = new FormData()
+                            formData.append('fullname', this.draft.name ?? '')
+                            formData.append('username', this.draft.username ?? '')
+                            formData.append('email', this.draft.email ?? '')
+                            formData.append('website', this.draft.website ?? '')
+                            formData.append('bio', this.draft.bio ?? '')
+                            if (this.draft.avatarFile) {
+                                formData.append('avatar', this.draft.avatarFile)
+                            }
+
+                            try {
+                                const res = await fetch('{{ route('dashboard.profile.update') }}', {
+                                    method: 'POST',
+                                    headers: {
+                                        'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                                        'Accept': 'application/json',
+                                    },
+                                    body: formData,
+                                })
+
+                                const data = await res.json()
+
+                                if (res.status === 422) {
+                                    this.errors = data.errors || {}
+                                    this.saving = false
+                                    return
+                                }
+
+                                if (!res.ok) throw new Error(data.message || 'Gagal menyimpan')
+
+                                this.name = data.user.fullname
+                                this.username = data.user.username
+                                this.email = data.user.email
+                                this.bio = data.user.bio
+                                this.website = data.user.website
+                                this.avatarUrl = data.user.avatar_url
                                 this.saving = false
                                 this.editMode = false
                                 this.savedToast = true
                                 setTimeout(() => this.savedToast = false, 2500)
-                            }, 800)
+                            } catch (err) {
+                                this.saving = false
+                                alert('Terjadi kesalahan saat menyimpan profil. Coba lagi.')
+                            }
                         }
                     }">
 
@@ -74,7 +119,7 @@
                                             </label>
                                         </div>
                                         <div class="pb-1">
-                                            <h2 class="font-Open-Sans text-lg font-bold text-slate-900" x-text="name">
+                                            <h2 class="font-Open-Sans text-lg font-bold text-slate-900" x-text="username">
                                             </h2>
                                             <p class="text-sm text-slate-500" x-text="email"></p>
                                         </div>
@@ -97,15 +142,15 @@
                                     <ul class="space-y-3 text-sm">
                                         <li class="flex items-center justify-between">
                                             <span class="text-slate-500">Total artikel</span>
-                                            <span class="font-Roboto font-semibold text-slate-900">248</span>
+                                            <span class="font-Roboto font-semibold text-slate-900">{{ number_format($totalArtikel) }}</span>
                                         </li>
                                         <li class="flex items-center justify-between">
                                             <span class="text-slate-500">Total dilihat</span>
-                                            <span class="font-Roboto font-semibold text-slate-900">128,4K</span>
+                                            <span class="font-Roboto font-semibold text-slate-900">{{ number_format($totalDilihat) }}</span>
                                         </li>
                                         <li class="flex items-center justify-between">
                                             <span class="text-slate-500">Bergabung sejak</span>
-                                            <span class="font-Roboto font-semibold text-slate-900">Jan 2024</span>
+                                            <span class="font-Roboto font-semibold text-slate-900">{{ $user->created_at->translatedFormat('M Y') }}</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -144,7 +189,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- VIEW MODE: read-only, tidak ada field yang bisa diubah di sini -->
+                                    <!-- VIEW MODE: read-only -->
                                     <dl x-show="!editMode" x-transition.opacity.duration.150ms
                                         class="divide-y divide-slate-100">
                                         <div class="py-3 first:pt-0">
@@ -167,8 +212,13 @@
                                                 <i class="fa-solid fa-globe w-3.5 text-slate-400"></i> Website
                                             </dt>
                                             <dd class="font-Open-Sans text-sm">
-                                                <a :href="website" target="_blank" rel="noopener"
-                                                    class="text-blue-600 hover:underline break-all" x-text="website"></a>
+                                                <template x-if="website">
+                                                    <a :href="website" target="_blank" rel="noopener"
+                                                        class="text-blue-600 hover:underline break-all" x-text="website"></a>
+                                                </template>
+                                                <template x-if="!website">
+                                                    <span class="text-slate-400">Belum diisi</span>
+                                                </template>
                                             </dd>
                                         </div>
                                         <div class="py-3 last:pb-0">
@@ -177,39 +227,59 @@
                                                 <i class="fa-solid fa-align-left w-3.5 text-slate-400"></i> Bio
                                             </dt>
                                             <dd class="font-Open-Sans text-sm text-slate-700 leading-relaxed whitespace-pre-line"
-                                                x-text="bio"></dd>
+                                                x-text="bio || 'Belum diisi'"></dd>
                                         </div>
                                     </dl>
 
-                                    <!-- EDIT MODE: input baru muncul setelah tombol "Edit Profil" diklik -->
+                                    <!-- EDIT MODE: input muncul setelah tombol "Edit Profil" diklik -->
                                     <form x-show="editMode" x-transition.opacity.duration.150ms
-                                        @submit.prevent="saveProfile" class="space-y-4">
+                                        @submit.prevent="saveProfile" method="POST"
+                                        action="{{ route('dashboard.profile.update') }}" enctype="multipart/form-data"
+                                        class="space-y-4">
+                                        @csrf
                                         <div>
                                             <label class="block font-Roboto text-xs font-medium text-slate-600 mb-1.5">Nama
                                                 Lengkap</label>
-                                            <input type="text" x-model="draft.name"
-                                                class="w-full h-10 px-3 rounded-lg border border-slate-200 font-Open-Sans text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                            <input type="text" name="fullname" x-model="draft.name"
+                                                class="w-full h-10 px-3 rounded-lg border font-Open-Sans text-sm focus:outline-none focus:ring-2 transition"
+                                                :class="fieldError('fullname') ? 'border-red-400 focus:ring-red-300 focus:border-red-400' : 'border-slate-200 focus:border-blue-500 focus:ring-blue-500'">
+                                            <p x-show="fieldError('fullname')" x-text="fieldError('fullname')"
+                                                class="text-xs text-red-500 mt-1"></p>
                                         </div>
                                         <div>
                                             <label
                                                 class="block font-Roboto text-xs font-medium text-slate-600 mb-1.5">Email</label>
-                                            <input type="email" x-model="draft.email"
-                                                class="w-full h-10 px-3 rounded-lg border border-slate-200 font-Open-Sans text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                            <input type="email" name="email" x-model="draft.email"
+                                                class="w-full h-10 px-3 rounded-lg border font-Open-Sans text-sm focus:outline-none focus:ring-2 transition"
+                                                :class="fieldError('email') ? 'border-red-400 focus:ring-red-300 focus:border-red-400' : 'border-slate-200 focus:border-blue-500 focus:ring-blue-500'">
+                                            <p x-show="fieldError('email')" x-text="fieldError('email')"
+                                                class="text-xs text-red-500 mt-1"></p>
                                         </div>
                                         <div>
                                             <label
                                                 class="block font-Roboto text-xs font-medium text-slate-600 mb-1.5">Website</label>
-                                            <input type="url" x-model="draft.website"
-                                                class="w-full h-10 px-3 rounded-lg border border-slate-200 font-Open-Sans text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                            <input type="url" name="website" x-model="draft.website"
+                                                placeholder="https://"
+                                                class="w-full h-10 px-3 rounded-lg border font-Open-Sans text-sm focus:outline-none focus:ring-2 transition"
+                                                :class="fieldError('website') ? 'border-red-400 focus:ring-red-300 focus:border-red-400' : 'border-slate-200 focus:border-blue-500 focus:ring-blue-500'">
+                                            <p x-show="fieldError('website')" x-text="fieldError('website')"
+                                                class="text-xs text-red-500 mt-1"></p>
                                         </div>
                                         <div>
                                             <label
                                                 class="block font-Roboto text-xs font-medium text-slate-600 mb-1.5">Bio</label>
-                                            <textarea x-model="draft.bio" rows="4" maxlength="200"
-                                                class="w-full px-3 py-2.5 rounded-lg border border-slate-200 font-Open-Sans text-sm resize-none focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"></textarea>
-                                            <p class="text-[11px] text-slate-400 mt-1 text-right"><span
-                                                    x-text="(draft.bio || '').length"></span>/200</p>
+                                            <textarea name="bio" x-model="draft.bio" rows="4" maxlength="200"
+                                                class="w-full px-3 py-2.5 rounded-lg border font-Open-Sans text-sm resize-none focus:outline-none focus:ring-2 transition"
+                                                :class="fieldError('bio') ? 'border-red-400 focus:ring-red-300 focus:border-red-400' : 'border-slate-200 focus:border-blue-500 focus:ring-blue-500'"></textarea>
+                                            <div class="flex items-center justify-between mt-1">
+                                                <p x-show="fieldError('bio')" x-text="fieldError('bio')"
+                                                    class="text-xs text-red-500"></p>
+                                                <p class="text-[11px] text-slate-400 ml-auto"><span
+                                                        x-text="(draft.bio || '').length"></span>/200</p>
+                                            </div>
                                         </div>
+                                        <p x-show="fieldError('avatar')" x-text="fieldError('avatar')"
+                                            class="text-xs text-red-500"></p>
 
                                         <div class="flex items-center gap-3 pt-2">
                                             <button type="submit" :disabled="saving"

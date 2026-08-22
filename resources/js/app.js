@@ -1,19 +1,16 @@
 import Alpine from 'alpinejs'
 window.Alpine = Alpine
 
-// Wrap in DOMContentLoaded so this is safe even if the script tag
-// ever ends up loaded without `type="module"` defer behavior (e.g. after
-// a bundler config change, or if this code gets copy-pasted elsewhere).
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Sidebar toggle (mobile)
+  // ===== Sidebar toggle (mobile) =====
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('backdrop');
   const openBtn = document.getElementById('openSidebar');
   const closeBtn = document.getElementById('closeSidebar');
 
   function openSidebar(){
-    if (!sidebar || !backdrop) return; // guard: avoid throwing if markup isn't on this page
+    if (!sidebar || !backdrop) return;
     sidebar.classList.remove('-translate-x-full');
     backdrop.classList.remove('hidden');
   }
@@ -26,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn?.addEventListener('click', closeSidebar);
   backdrop?.addEventListener('click', closeSidebar);
 
-  // Select all / bulk bar
+  // ===== Select all / bulk bar =====
   const selectAll = document.getElementById('selectAll');
   const bulkBar = document.getElementById('bulkBar');
   const bulkCount = document.getElementById('bulkCount');
@@ -55,14 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
     refreshBulk();
   });
 
-  // Event delegation instead of binding to each checkbox individually.
-  // This means checkboxes added later (pagination, AJAX-loaded cards,
-  // Livewire re-renders, etc.) work automatically without re-binding.
   cardGrid?.addEventListener('change', (e) => {
     if (e.target.classList.contains('row-check')) refreshBulk();
   });
 
-  // Filter + search
+  // ===== Filter + search =====
   const searchInput = document.getElementById('tableSearch');
   const categoryFilter = document.getElementById('filterCategory');
   const emptyState = document.getElementById('emptyState');
@@ -71,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!searchInput || !categoryFilter) return;
     const q = searchInput.value.trim().toLowerCase();
     const cat = categoryFilter.value;
-    const cards = Array.from(document.querySelectorAll('.card-item')); // re-query live, not cached
+    const cards = Array.from(document.querySelectorAll('.card-item'));
     let visibleCount = 0;
     cards.forEach(card => {
       const matchQ = !q || card.dataset.title.includes(q);
@@ -86,55 +80,84 @@ document.addEventListener('DOMContentLoaded', () => {
   searchInput?.addEventListener('input', applyFilters);
   categoryFilter?.addEventListener('change', applyFilters);
 
-  // Delete modal
-  const deleteModal = document.getElementById('deleteModal');
-  const modalTitle = document.getElementById('modalArticleTitle');
-  const cancelDelete = document.getElementById('cancelDelete');
+  // ===== Delete modal (satu-satunya handler untuk hapus artikel) =====
+  const deleteModal   = document.getElementById('deleteModal');
+  const modalTitle    = document.getElementById('modalArticleTitle');
+  const cancelDelete  = document.getElementById('cancelDelete');
   const confirmDelete = document.getElementById('confirmDelete');
   const modalBackdrop = document.getElementById('modalBackdrop');
-  let cardToDelete = null;
+  let articleIdToDelete = null;
 
-  function showModal(card, title){
+  function showModal(id, title){
     if (!deleteModal || !modalTitle) return;
-    cardToDelete = card;
+    articleIdToDelete = id;
     modalTitle.textContent = '"' + title + '"';
     deleteModal.classList.remove('hidden');
     deleteModal.classList.add('flex');
   }
+
   function hideModal(){
     if (!deleteModal) return;
     deleteModal.classList.add('hidden');
     deleteModal.classList.remove('flex');
-    cardToDelete = null;
+    articleIdToDelete = null;
   }
 
-  // Delegated click handler so delete buttons on newly-added cards work too.
+  // Delegated click: tombol hapus di card mana pun (termasuk yang ditambah belakangan)
   cardGrid?.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-delete');
     if (!btn) return;
-    showModal(btn.closest('.card-item'), btn.dataset.title);
+    showModal(btn.dataset.id, btn.dataset.title);
   });
 
   cancelDelete?.addEventListener('click', hideModal);
   modalBackdrop?.addEventListener('click', hideModal);
-  confirmDelete?.addEventListener('click', () => {
-    if (cardToDelete){
-      cardToDelete.classList.add('card-removing');
-      setTimeout(() => cardToDelete?.remove(), 250);
+
+  confirmDelete?.addEventListener('click', async () => {
+    if (!articleIdToDelete) return;
+
+    confirmDelete.disabled = true;
+    confirmDelete.textContent = 'Menghapus...';
+
+    try {
+      const res = await fetch(`/dashboard/my-article/${articleIdToDelete}`, {
+        method: 'DELETE',
+        headers: {
+          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content,
+          'Accept': 'application/json',
+        },
+      });
+
+      if (!res.ok) throw new Error('Gagal menghapus artikel');
+
+      document
+        .querySelector(`.btn-delete[data-id="${articleIdToDelete}"]`)
+        ?.closest('.card-item')
+        ?.remove();
+
+      if (cardGrid && !cardGrid.querySelector('.card-item') && emptyState) {
+        emptyState.classList.remove('hidden');
+      }
+
+      hideModal();
+    } catch (err) {
+      console.error('Delete article error:', err);
+      alert(err.message);
+    } finally {
+      confirmDelete.disabled = false;
+      confirmDelete.textContent = 'Ya, Hapus';
     }
-    hideModal();
   });
 
 });
 
-
 document.addEventListener('alpine:init', () => {
-    Alpine.store('nav', {
-        tab: 'statistik',
-        setTab(tab) {
-            this.tab = tab
-        }
-    })
+  Alpine.store('nav', {
+    tab: 'statistik',
+    setTab(tab) {
+      this.tab = tab
+    }
+  })
 })
 
 Alpine.start()
