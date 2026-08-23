@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const backdrop = document.getElementById('backdrop');
   const openBtn = document.getElementById('openSidebar');
   const closeBtn = document.getElementById('closeSidebar');
+  
 
   function openSidebar(){
     if (!sidebar || !backdrop) return;

@@ -122,9 +122,15 @@
                 <div x-data="{ open: false }" @click.outside="open = false" class="relative flex shrink-0 items-center">
                     <button type="button" @click="open = !open"
                         class="flex h-full items-center gap-2 rounded-lg border border-white/45 px-2.5 py-2 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/10 sm:px-3.5">
-                        <img src="{{ auth()->user()->avatar }}" alt="{{ auth()->user()->username }}"
-                            class="h-6 w-6 shrink-0 rounded-full object-cover border-1 border-white">
-                        <span class="hidden truncate sm:inline">{{ auth()->user()->username }}</span>
+                        @if (auth()->user()->avatar)
+                            <img src="{{ auth()->user()->avatar }}" alt="{{ auth()->user()->username }}"
+                                class="h-6 w-6 shrink-0 rounded-full object-cover border border-white">
+                        @else
+                            <span
+                                class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">{{ strtoupper(substr(auth()->user()->username, 0, 1)) }}</span>
+                        @endif
+                        <span
+                            class="font-Roboto text-sm">{{ auth()->user()->username }}</span>
                         <i class="fa-solid fa-chevron-down hidden text-[10px] transition-transform sm:inline"
                             :class="open && 'rotate-180'"></i>
                     </button>

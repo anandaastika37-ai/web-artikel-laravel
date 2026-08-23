@@ -1,7 +1,7 @@
 <x-Layout>
     <x-Navcategory />
 
-    <div class="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-28 md:pr-8 md:pl-72 md:pt-24">
+    <div class="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-32 md:pr-8 md:pl-72 md:pt-24">
 
         <!-- Header -->
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -59,10 +59,16 @@
                             </h3>
 
                             <div class="mt-2.5 flex items-center gap-2">
+                                @if ($article->user->avatar)
+                                    <img src="{{ $article->user->avatar }}" alt="{{ $article->user->username }}"
+                                    class="h-6 w-6 shrink-0 rounded-full object-cover ">
+                                @else
                                 <a href="/autor" @click.stop
                                     class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">
-                                    {{ strtoupper(substr($article->user->username, 0, 1)) }}
+                                    {{ strtoupper(substr($article->user->username, 0, 1))   }}
                                 </a>
+                                @endif
+
                                 <a href="/autor" @click.stop
                                     class="font-open-sans text-sm font-semibold text-slate-600 hover:text-blue-700">
                                     {{ $article->user->username }}

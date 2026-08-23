@@ -3,9 +3,17 @@
         <!-- Mobile backdrop -->
         <div id="backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
 
+        <!-- Mobile topbar (tombol buka sidebar) -->
+        <div class="fixed inset-x-0 top-17 md:top-18 z-30 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-2.5 lg:hidden">
+            <button id="openSidebar" type="button"
+                class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 font-Open-Sans text-sm font-semibold text-slate-700 active:scale-95 transition">
+                <i class="fa-solid fa-bars text-xs"></i> Menu
+            </button>
+        </div>
+
         <x-sidebar></x-sidebar>
 
-        <main class="flex-1 min-w-0 lg:ml-50 pt-16">
+        <main class="flex-1 min-w-0 lg:ml-50 pt-28 lg:pt-16">
             <div class="max-w-[1400px] mx-auto px-5 sm:px-8 py-6 sm:py-8">
                 {{ $slot }}
             </div>

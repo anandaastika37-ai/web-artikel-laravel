@@ -4,6 +4,7 @@ use App\Http\Controllers\ArticleSaveController;
 use App\Http\Controllers\ArtikelLikeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryArticle;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataArticleController;
 use App\Http\Controllers\ProfileController;
@@ -50,6 +51,9 @@ Route::post('/register', [AuthController::class, 'register'])
 
 // User harus login
 Route::middleware('auth')->group(function () {
+    Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('articles.comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+
 
     Route::patch('/articles/{article}/toggle-status', [DataArticleController::class, 'toggleStatus'])
         ->name('admin.articles.toggle-status');
@@ -79,7 +83,9 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
     // GET /dashboard/profile, POST untuk update
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
-
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
     // Artikel milik user: /dashboard/my-article, /create, /edit, dst
     Route::get('/my-article', [ShowArticle::class, 'myArticle'])->name('myarticle');
     Route::get('/write', [DataArticleController::class, 'create'])->name('write');
@@ -90,6 +96,4 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
 
     Route::get('/read-later', [ReadLaterController::class, 'index'])->name('readlater');
     Route::delete('/read-later/{article}', [ReadLaterController::class, 'destroy'])->name('readlater.destroy');
-
-
 });

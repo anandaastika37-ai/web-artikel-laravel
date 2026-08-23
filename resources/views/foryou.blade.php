@@ -138,10 +138,15 @@
                                 </h3>
 
                                 <div class="mt-2.5 flex items-center gap-2">
-                                    <a href="/autor" @click.stop
-                                        class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">
-                                        {{ strtoupper(substr($article->user->username, 0, 1)) }}
-                                    </a>
+                                    @if ($article->user->avatar)
+                                        <img src="{{ $article->user->avatar }}" alt="{{ $article->user->username }}"
+                                            class="h-6 w-6 shrink-0 rounded-full object-cover ">
+                                    @else
+                                        <a href="/autor" @click.stop
+                                            class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">
+                                            {{ strtoupper(substr($article->user->username, 0, 1)) }}
+                                        </a>
+                                    @endif
                                     <a href="/autor" @click.stop
                                         class="font-open-sans text-sm font-semibold text-slate-600 hover:text-blue-700">
                                         {{ $article->user->username }}
@@ -266,8 +271,11 @@
                         <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Trending Article</h2>
                         <div class="container-card-trending mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
                             @forelse ($trendingArticles as $article)
-                                <a href="{{ route('article.detail', $article->slug) }}"
-                                    class="w-[70%] shrink-0 snap-start sm:w-[45%]">
+                                <div x-data="{}"
+                                    @click="location.href = '{{ route('article.detail', $article->slug) }}'"
+                                    @keydown.enter="location.href = '{{ route('article.detail', $article->slug) }}'"
+                                    role="link" tabindex="0"
+                                    class="w-[70%] shrink-0 snap-start cursor-pointer outline-none sm:w-[45%]">
                                     <div
                                         class="group overflow-hidden rounded-xl border border-slate-200/70 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                                         <img src="{{ $article->img }}" alt="{{ $article->title }}"
@@ -288,10 +296,16 @@
                                             </h3>
 
                                             <div class="mt-1.5 flex items-center gap-1.5">
-                                                <span
-                                                    class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[9px] font-bold text-blue-700">
-                                                    {{ strtoupper(substr($article->user?->username ?? '?', 0, 1)) }}
-                                                </span>
+                                                @if ($article->user->avatar)
+                                                    <img src="{{ $article->user->avatar }}"
+                                                        alt="{{ $article->user->username }}"
+                                                        class="h-6 w-6 shrink-0 rounded-full object-cover ">
+                                                @else
+                                                    <a href="/autor" @click.stop
+                                                        class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-50 font-roboto text-[10px] font-bold text-blue-700">
+                                                        {{ strtoupper(substr($article->user->username, 0, 1)) }}
+                                                    </a>
+                                                @endif
                                                 <span class="font-open-sans text-xs font-semibold text-slate-500">
                                                     {{ $article->user?->username }}
                                                 </span>
@@ -306,53 +320,53 @@
                                             </span>
                                         </div>
                                     </div>
-                                </a>
-                            @empty
-                                <div
-                                    class="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                                    <i class="fa-solid fa-fire-flame-simple text-xl text-slate-300"></i>
-                                    <p class="text-sm font-medium text-slate-500">Belum ada artikel trending</p>
                                 </div>
-                            @endforelse
-                        </div>
-                    </div>
-
-                    <!-- Recommended -->
-                    <div class="recomend-list-article rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                        <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Recommended</h2>
-                        <div
-                            class="container-list-trending mt-3 flex max-h-[420px] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-2">
-                            @forelse ($recommendedArticles as $article)
-                                <a href="{{ route('article.detail', $article->slug) }}" class="block">
+                            @empty
                                     <div
-                                        class="group flex items-center gap-3 rounded-lg border border-slate-200/70 bg-white p-2 transition-all duration-300 ease-out hover:translate-x-1 hover:border-blue-100 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-x-0">
-                                        <img src="{{ $article->img }}" alt="{{ $article->title }}"
-                                            class="h-16 w-16 shrink-0 rounded-lg object-cover">
-                                        <div class="min-w-0">
-                                            <h3
-                                                class="truncate font-open-sans text-sm font-semibold text-slate-800 transition-colors group-hover:text-blue-700">
-                                                {{ $article->title }}
-                                            </h3>
-                                            <p class="truncate text-xs text-slate-500">{{ $article->user?->username }}
-                                            </p>
-                                            <p
-                                                class="mt-0.5 font-roboto text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
-                                                {{ $article->category }}
-                                            </p>
-                                        </div>
+                                        class="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
+                                        <i class="fa-solid fa-fire-flame-simple text-xl text-slate-300"></i>
+                                        <p class="text-sm font-medium text-slate-500">Belum ada artikel trending</p>
                                     </div>
-                                </a>
-                            @empty
-                                <div class="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-                                    <i class="fa-regular fa-compass text-xl text-slate-300"></i>
-                                    <p class="text-sm font-medium text-slate-500">Belum ada rekomendasi</p>
-                                </div>
-                            @endforelse
+                                @endforelse
+                            </div>
                         </div>
-                    </div>
 
+                        <!-- Recommended -->
+                        <div class="recomend-list-article rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                            <h2 class="font-Open-Sans text-lg font-bold text-slate-900">Recommended</h2>
+                            <div
+                                class="container-list-trending mt-3 flex max-h-[420px] flex-col gap-2 overflow-y-auto rounded-xl bg-slate-50 p-2">
+                                @forelse ($recommendedArticles as $article)
+                                    <a href="{{ route('article.detail', $article->slug) }}" class="block">
+                                        <div
+                                            class="group flex items-center gap-3 rounded-lg border border-slate-200/70 bg-white p-2 transition-all duration-300 ease-out hover:translate-x-1 hover:border-blue-100 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transition-none motion-reduce:hover:translate-x-0">
+                                            <img src="{{ $article->img }}" alt="{{ $article->title }}"
+                                                class="h-16 w-16 shrink-0 rounded-lg object-cover">
+                                            <div class="min-w-0">
+                                                <h3
+                                                    class="truncate font-open-sans text-sm font-semibold text-slate-800 transition-colors group-hover:text-blue-700">
+                                                    {{ $article->title }}
+                                                </h3>
+                                                <p class="truncate text-xs text-slate-500">{{ $article->user?->username }}
+                                                </p>
+                                                <p
+                                                    class="mt-0.5 font-roboto text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                                                    {{ $article->category }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <div class="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
+                                        <i class="fa-regular fa-compass text-xl text-slate-300"></i>
+                                        <p class="text-sm font-medium text-slate-500">Belum ada rekomendasi</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</x-Layout>
+    </x-Layout>

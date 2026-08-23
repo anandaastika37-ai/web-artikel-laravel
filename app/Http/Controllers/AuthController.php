@@ -14,6 +14,7 @@ class AuthController extends Controller
     {
         return view('auth.register');
     }
+
     public function register(Request $request)
     {
         $data = $request->validate([
@@ -57,6 +58,7 @@ class AuthController extends Controller
                 'accepted',
             ],
         ]);
+
         $user = User::create([
             'fullname' => $data['fullname'],
             'username' => $data['username'],
@@ -64,11 +66,14 @@ class AuthController extends Controller
             'age' => $data['age'],
             'password' => Hash::make($data['password']),
         ]);
+
         Auth::login($user);
         $request->session()->regenerate();
+
         return redirect('/dashboard');
     }
-        public function showLogin()
+
+    public function showLogin()
     {
         return view('auth.login');
     }
@@ -80,7 +85,9 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $remember = $request->boolean('remember'); // ambil checkbox "Remember me"
+
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
             return redirect('/foryou');
@@ -88,7 +95,7 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'email' => 'Email atau password salah.',
-        ])->onlyInput('username');
+        ])->onlyInput('email'); // field form login = "email", bukan "username"
     }
 
     public function logout(Request $request)

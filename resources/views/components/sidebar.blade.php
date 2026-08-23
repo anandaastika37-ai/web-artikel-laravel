@@ -1,5 +1,5 @@
 <aside id="sidebar"
-    class="fixed inset-y-0 left-0 z-10 w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out
+    class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out
               bg-slate-900 text-slate-300 flex flex-col shrink-0 lg:fixed mt-15">
 
     <button id="closeSidebar"
